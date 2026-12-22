@@ -57,7 +57,7 @@ const T=[["yangi","Yangi",b=>b.holat==="yangi"],["yolda","Yetkazish kerak",b=>b.
 async function boshla(){const h=await API.call("holat");if(h.ok&&(h.rol==="kuryer"||h.rol==="admin"))return ochil();$("kirish").hidden=false;$("app").hidden=true;if(!h.ok)$("er").textContent=h.xato}
 $("f").onsubmit=async e=>{e.preventDefault();const r=await API.call("kirish",{parol:$("p").value});if(!r.ok)return $("er").textContent=r.xato;$("p").value="";boshla()};
 $("chiq").onclick=async()=>{await API.call("chiqish");location.reload()};
-async function ochil(){$("kirish").hidden=true;$("app").hidden=false;$("namuna").hidden=!API.namuna;await yukla();setInterval(yukla,15000)}
+async function ochil(){$("kirish").hidden=true;$("app").hidden=false;$("namuna").hidden=!API.namuna;$("chiq").hidden=API.namuna;await yukla();setInterval(yukla,15000)}
 async function yukla(){const r=await API.call("kuryer");if(!r.ok){if(/kiring/.test(r.xato||""))location.reload();return}
  L=r.buyurtmalar;const mx=Math.max(0,...L.map(b=>b.no));if(oxirgi!==null&&mx>oxirgi){toast("Yangi buyurtma keldi!");sig();if(navigator.vibrate)navigator.vibrate([200,100,200])}oxirgi=mx;
  const n=L.filter(b=>b.holat==="yangi").length;document.title=(n?`(${n}) `:"")+"Naturelle yetkazish";chiz()}

@@ -227,7 +227,7 @@ $("f-sozla").onsubmit=async e=>{e.preventDefault();const a=$("s-a").value,k=$("s
 $("f-kir").onsubmit=async e=>{e.preventDefault();const r=await API.call("kirish",{parol:$("k-p").value});if(!r.ok)return $("k-err").textContent=r.xato;$("k-p").value="";boshla()};
 Q("[data-chiq]").forEach(b=>b.onclick=async()=>{await API.call("chiqish");location.reload()});
 
-async function ochil(){$("kirish").hidden=true;$("app").hidden=false;$("namuna").hidden=!API.namuna;await yukla();ot(location.hash.slice(1)||"hisobot");setInterval(yukla,20000)}
+async function ochil(){$("kirish").hidden=true;$("app").hidden=false;$("namuna").hidden=!API.namuna;Q("[data-chiq]").forEach(b=>b.hidden=API.namuna);await yukla();ot(location.hash.slice(1)||"hisobot");setInterval(yukla,20000)}
 async function yukla(){
  const r=await API.call("admin");
  if(!r.ok){if(r.xato&&/kiring/.test(r.xato))location.reload();return}

@@ -78,14 +78,14 @@ window.API = (() => {
         return fin({ no });
       }
       case "xabar": if (!String(d.matn || "").trim()) return X("Xabar matnini yozing"); db.xabarlar.push({ id: id("x"), vaqt: new Date().toISOString(), ism: d.ism || "", mavzu: d.mavzu || "", matn: d.matn }); return fin();
-      case "holat": return { ok: true, rol, sozlangan: !!s.cfg.admin };
+      case "holat": if (!s.rol) { s.rol = "admin"; yoz(s) } return { ok: true, rol: s.rol, sozlangan: true }; // namunada parol so‘ralmaydi
       case "sozla":
         if (s.cfg.admin) return X("Parollar allaqachon o‘rnatilgan");
         if ((d.admin || "").length < 6 || (d.kuryer || "").length < 6) return X("Parollar kamida 6 belgi bo‘lsin");
         if (d.admin === d.kuryer) return X("Rahbar va yetkazib beruvchi paroli har xil bo‘lsin");
         s.cfg = { admin: d.admin, kuryer: d.kuryer }; s.rol = "admin"; return fin({ rol: "admin" });
       case "kirish": { const r = d.parol && d.parol === s.cfg.admin ? "admin" : d.parol && d.parol === s.cfg.kuryer ? "kuryer" : null; if (!r) return X("Parol noto‘g‘ri", 403); s.rol = r; return fin({ rol: r }) }
-      case "chiqish": s.rol = null; return fin();
+      case "chiqish": return fin();
       case "kuryer": if (!kerak("kuryer", "admin")) return X("Avval tizimga kiring", 401);
         return { ok: true, buyurtmalar: db.buyurtmalar.filter(b => b.holat !== "bekor").slice().reverse().map(b => ({ id: b.id, no: b.no, vaqt: b.vaqt, turi: b.turi, ism: b.ism, tel: b.tel, manzil: b.manzil, izoh: b.izoh, korxona: b.korxona, holat: b.holat, lat: b.lat, lng: b.lng, items: b.items.map(i => ({ nom: i.nom, hajm: i.hajm, son: i.son })) })) };
       case "admin": if (!kerak("admin")) return X("Avval tizimga kiring", 401); return { ok: true, ...JSON.parse(JSON.stringify(db)), yetkazish: yet(db) };
