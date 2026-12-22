@@ -1,0 +1,26 @@
+NATURELLE SAYTI: O'RNATISH
+
+1. InfinityFree > File Manager > htdocs papkasini oching.
+   htdocs ichida tayyor index2.html yoki index.php bo'lsa, o'chiring.
+2. Zip ichidagi HAMMA narsani htdocs ichiga yuklang:
+     index.html      - mijozlar uchun sayt
+     admin.html      - rahbar paneli
+     yetkazish.html  - yetkazib beruvchi oynasi
+     api.php, api.js, seed.json - server qismi
+     img/            - mahsulot rasmlari
+     data/           - ma'lumotlar shu yerda saqlanadi (bo'sh holda yuklang)
+3. Brauzerda  sizning-domen/admin.html  ni oching.
+   Birinchi kirishda ikkita parol so'raladi:
+     - rahbar paroli (admin panel uchun)
+     - yetkazib beruvchi paroli (yetkazish.html uchun)
+   Parollarni rahbarning o'zi o'rnatgani ma'qul.
+4. Yetkazib beruvchiga  sizning-domen/yetkazish.html  havolasini va
+   uning parolini bering. U yerda pul va narxlar ko'rinmaydi.
+
+MUHIM
+- data/ papkasini o'chirmang: buyurtmalar, narxlar, aksiyalar, kirim-chiqim
+  shu yerdagi db.json faylida. Haftada bir marta File Manager orqali
+  data/db.json ni yuklab olib, zaxira saqlab qo'ying.
+- Parol esdan chiqsa: data/config.json ni o'chiring, keyin admin.html
+  yana yangi parol so'raydi. Buyurtmalar o'chmaydi.
+- Yangi mahsulot rasmi admin paneldan yuklanadi, img/ papkasiga tushadi.

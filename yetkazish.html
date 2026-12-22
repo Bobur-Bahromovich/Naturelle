@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Naturelle yetkazish</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#16256b;--soft:#5a6590;--line:#dde2f0;--blue:#2342c4;--green:#1c6b4a;--bg:#f6f7fb}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2}p{margin:0}a{color:var(--blue)}[hidden]{display:none!important}
+button,.btn{font:600 16px/1.2 "Golos Text",sans-serif;min-height:48px;padding:11px 16px;border:0;border-radius:12px;cursor:pointer;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:disabled{opacity:.6}:focus-visible{outline:3px solid #f0b92e;outline-offset:2px}.gh{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.yash{background:var(--green)}
+input{font:16px "Golos Text",sans-serif;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%;margin-top:6px}
+.w{max-width:720px;margin:auto;padding:0 14px}.note{font-size:14px;color:var(--soft)}.err{color:#c3243a;font-weight:600;min-height:22px;margin-top:10px}
+.logo{font:700 24px/1 "Golos Text",sans-serif;letter-spacing:-.02em}
+#kirish{min-height:100vh;display:grid;place-items:center;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;width:min(400px,100%)}
+header{background:var(--green);color:#fff;position:sticky;top:0;z-index:3}header .w{display:flex;align-items:center;gap:10px;min-height:58px}header .logo{margin-right:auto;font-size:21px}header .logo span{font-weight:400;font-size:15px;opacity:.8;margin-left:6px}header button{background:#ffffff26;min-height:40px;padding:8px 12px;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 0}.tabs button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;padding:8px 6px;flex-direction:column;gap:0}.tabs button b{font-size:22px}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.l{display:grid;gap:12px;padding-bottom:60px}.b{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.b.yangi{border:2px solid var(--blue)}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px}.bh h2{font-size:22px}.pill{border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;background:#eef0f7}
+.p-yangi{background:#e3e9ff;color:var(--blue)}.p-qabul{background:#fff1cc;color:#7a5600}.p-yolda{background:#e0f0ff;color:#0b5a99}.p-yetkazildi{background:#ddf3e6;color:var(--green)}
+.tur{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--ink);color:#fff;margin-left:6px;vertical-align:3px}
+.kim{margin:10px 0;font-size:17px}.kim b{display:block}.man{background:#f4f5f9;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.it{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:16px}.it span{color:var(--soft);font-size:14px}.it b{white-space:nowrap;font-size:18px}
+.akt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.akt .bt{grid-column:1/-1}
+.bos{text-align:center;padding:40px 16px;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:9}
+#namuna{background:#fff4d6;color:#6b4e00;font-size:14px;padding:8px 0}
+</style>
+</head>
+<body>
+<section id="kirish" hidden><form class="card" id="f">
+<p class="logo">Naturelle</p><p class="note" style="margin:6px 0 16px">Yetkazib beruvchi oynasi</p>
+<label for="p" style="font-weight:600">Parol</label><input id="p" type="password" autocomplete="current-password">
+<p class="err" id="er" role="alert"></p><button style="width:100%">Kirish</button></form></section>
+
+<div id="app" hidden>
+<header><div class="w"><span class="logo">Naturelle<span>yetkazish</span></span><button id="yangila" type="button">Yangilash</button><button id="chiq" type="button">Chiqish</button></div></header>
+<div id="namuna" hidden><div class="w">Namuna rejimi: server ulanmagan, ma’lumotlar faqat shu brauzerda.</div></div>
+<div class="w"><div class="tabs" id="tabs"></div><div class="l" id="l" aria-live="polite"></div></div>
+</div>
+<div id="toast" hidden role="status"></div>
+
+<script src="api.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const HOLAT={yangi:"Yangi",qabul:"Qabul qilindi",yolda:"Yo‘lda",yetkazildi:"Yetkazildi"};
+const OY=["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"];
+let L=[], tab="yangi", oxirgi=null, ac=null;
+const vaqt=s=>{const d=new Date(s);return `${d.getDate()}-${OY[d.getMonth()]}, ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+const bugun=s=>new Date(s).toDateString()===new Date().toDateString();
+const toast=t=>{$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").hidden=true,2200)};
+const T=[["yangi","Yangi",b=>b.holat==="yangi"],["yolda","Yetkazish kerak",b=>b.holat==="qabul"||b.holat==="yolda"],["tayyor","Bugun yetkazildi",b=>b.holat==="yetkazildi"&&bugun(b.yetkazildi_vaqt||b.vaqt)]];
+async function boshla(){const h=await API.call("holat");if(h.ok&&(h.rol==="kuryer"||h.rol==="admin"))return ochil();$("kirish").hidden=false;$("app").hidden=true;if(!h.ok)$("er").textContent=h.xato}
+$("f").onsubmit=async e=>{e.preventDefault();const r=await API.call("kirish",{parol:$("p").value});if(!r.ok)return $("er").textContent=r.xato;$("p").value="";boshla()};
+$("chiq").onclick=async()=>{await API.call("chiqish");location.reload()};
+async function ochil(){$("kirish").hidden=true;$("app").hidden=false;$("namuna").hidden=!API.namuna;await yukla();setInterval(yukla,15000)}
+async function yukla(){const r=await API.call("kuryer");if(!r.ok){if(/kiring/.test(r.xato||""))location.reload();return}
+ L=r.buyurtmalar;const mx=Math.max(0,...L.map(b=>b.no));if(oxirgi!==null&&mx>oxirgi){toast("Yangi buyurtma keldi!");sig();if(navigator.vibrate)navigator.vibrate([200,100,200])}oxirgi=mx;
+ const n=L.filter(b=>b.holat==="yangi").length;document.title=(n?`(${n}) `:"")+"Naturelle yetkazish";chiz()}
+function chiz(){
+ $("tabs").innerHTML=T.map(([k,t,f])=>`<button type="button" data-t="${k}" aria-pressed="${k===tab}"><b>${L.filter(f).length}</b>${t}</button>`).join("");
+ const f=T.find(x=>x[0]===tab)[2], l=L.filter(f);
+ $("l").innerHTML=l.map(b=>`<article class="b ${b.holat==="yangi"?"yangi":""}"><div class="bh"><h2>№ ${b.no}${b.turi==="ulgurji"?'<span class="tur">Ulgurji</span>':""}</h2><span class="pill p-${b.holat}">${HOLAT[b.holat]}</span></div>
+ <p class="note">${vaqt(b.vaqt)}</p>
+ <div class="kim"><b>${esc(b.ism||b.korxona||"—")}</b><a href="tel:${esc(b.tel.replace(/[^\d+]/g,""))}">${esc(b.tel)}</a></div>
+ ${b.lat?`<div class="man">Manzil xaritada belgilangan</div>`:b.manzil?`<div class="man">${esc(b.manzil)}</div>`:`<p class="note">Manzil belgilanmagan, telefon orqali aniqlang.</p>`}${b.izoh?`<p style="margin-bottom:6px"><b>Mo‘ljal:</b> ${esc(b.izoh)}</p>`:""}
+ ${b.items.map(i=>`<div class="it"><div>${esc(i.nom)}${i.hajm?`<br><span>${esc(i.hajm)}</span>`:""}</div><b>× ${i.son}</b></div>`).join("")}
+ <div class="akt"><a class="btn gh" href="tel:${esc(b.tel.replace(/[^\d+]/g,""))}">Qo‘ng‘iroq</a>${b.lat?`<a class="btn gh" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${+b.lat},${+b.lng}">Google xarita</a><a class="btn bt" style="background:#ffd23f;color:#16256b" target="_blank" rel="noopener" href="https://yandex.uz/maps/?rtext=~${+b.lat},${+b.lng}&rtt=auto">Yo‘l ko‘rsatish (Yandex)</a>`:b.manzil?`<a class="btn gh" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=${encodeURIComponent(b.manzil)}">Xaritada</a>`:"<span></span>"}
+ ${b.holat==="yangi"?`<button class="bt" data-id="${b.id}" data-h="qabul" type="button">Qabul qildim</button>`:b.holat==="qabul"?`<button class="bt" data-id="${b.id}" data-h="yolda" type="button">Yo‘lga chiqdim</button>`:b.holat==="yolda"?`<button class="bt yash" data-id="${b.id}" data-h="yetkazildi" type="button">Yetkazildi</button>`:""}</div></article>`).join("")||`<div class="bos">Bu yerda hozircha buyurtma yo‘q.</div>`;
+}
+$("tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;chiz()}};
+$("l").onclick=async e=>{const b=e.target.closest("[data-h]");if(!b)return;b.disabled=true;const r=await API.call("buyurtma_holat",{id:b.dataset.id,holat:b.dataset.h});if(!r.ok){b.disabled=false;return toast(r.xato)}toast(HOLAT[b.dataset.h]);yukla()};
+$("yangila").onclick=yukla;
+function sig(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.7);o.start();o.stop(ac.currentTime+.7)}catch(e){}}
+addEventListener("pointerdown",()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}},{once:true});
+boshla();
+}
+</script>
+</body>
+</html>

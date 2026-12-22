@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Naturelle Xonqa</title>
-<meta name="description" content="Naturelle: sut, qaymoq, qatiq, sariyog‘, pishloq va shirinliklar. Xonqa, Xorazm. Chakana va ulgurji.">
+<meta name="description" content="Naturelle: qatiq, tvorog, yogurt, qaymoq, sariyog‘ va pishloq. Xonqa, Xorazm. Chakana va ulgurji.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
@@ -69,7 +69,7 @@ nav .nq{display:flex;justify-content:center;background:var(--blue);color:#fff;bo
 </style>
 <header><div class="w">
 <a class="logo" href="#bosh">Naturelle</a>
-<div id="fon" hidden></div><nav id="nav" aria-label="Asosiy"><div class="nt"><b>Menyu</b><button id="nx" class="ic" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><a href="#bosh">Bosh sahifa</a><a href="#mahsulotlar">Mahsulotlar</a><a href="#aksiyalar">Aksiyalar</a><a href="#retseptlar">Retseptlar</a><a href="#ulgurji">Ulgurji</a><a href="#haqida">Korxona haqida</a><a href="#aloqa">Aloqa</a><a class="nq" href="tel:+998884538888">+998 88 453 88 88</a></nav>
+<div id="fon" hidden></div><nav id="nav" aria-label="Asosiy"><div class="nt"><b>Menyu</b><button id="nx" class="ic" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><a href="#bosh">Bosh sahifa</a><a href="#mahsulotlar">Mahsulotlar</a><a href="#aksiyalar" id="nav-ak" hidden>Aksiyalar</a><a href="#ulgurji">Ulgurji</a><a href="#haqida">Korxona haqida</a><a href="#aloqa">Aloqa</a><a class="nq" href="tel:+998884538888">+998 88 453 88 88</a></nav>
 <button id="open" class="ic" type="button" aria-label="Savat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/><circle cx="9.5" cy="20.5" r="1"/><circle cx="17.5" cy="20.5" r="1"/></svg><span id="n" hidden>0</span></button>
 <button id="menu" class="ic" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
@@ -81,17 +81,18 @@ nav .nq{display:flex;justify-content:center;background:var(--blue);color:#fff;bo
 .im{flex:0 1 42%;display:flex;justify-content:center;align-items:flex-end;max-width:440px}.im svg{flex:0 1 46%;margin:0 -5%;display:block}
 @media(max-width:760px){.im{flex:0 0 44%}.im svg{flex:1 1 60%;margin:0 -9%}}
 #izla{display:flex;position:relative;margin-bottom:12px}#qh{width:100%;background:var(--tile);border-color:transparent;padding-right:52px}#izla .ic{position:absolute;right:2px;top:1px}
-.tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:12px}.tr a{text-decoration:none;text-align:center;font-weight:500;font-size:15px;line-height:1.25}.tr span{display:block;background:var(--tile);border-radius:16px;padding:12px;margin-bottom:8px}.tr svg{display:block;height:110px;margin:auto;max-width:100%}.tr a:hover span{background:#e9ecf8}
+.tr{display:grid;grid-template-columns:repeat(5,minmax(0,170px));justify-content:center;gap:24px;margin-top:12px}.tr a{text-decoration:none;text-align:center;font-weight:500;font-size:15px;line-height:1.25}.tr span{display:block;background:var(--tile);border-radius:16px;padding:0;overflow:hidden;margin-bottom:8px}.tr svg{display:block;height:110px;margin:auto;max-width:100%}.tr a:hover span{background:#e9ecf8}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.duo a{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:18px 20px;text-decoration:none;min-height:150px}.duo svg{width:clamp(96px,14vw,170px);flex:none}.duo p{margin:5px 0 12px;font-size:15px}.duo b{font-size:18px}.duo h2{font-size:clamp(19px,2.2vw,26px)}
 .oqp .pic{background:#fff}.top{margin-bottom:14px;align-items:center;flex-wrap:nowrap}#v-mahsulotlar .top{flex-wrap:wrap}
 @media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr);gap:10px}.duo a{min-height:126px}
-.tr{display:flex;overflow-x:auto;scrollbar-width:none;gap:10px;margin:8px -16px 0;padding:0 16px}.tr a{flex:0 0 82px;font-size:13px}.tr span{border-radius:99px;width:76px;height:76px;margin:0 auto 6px;padding:11px}.tr svg{height:54px}
-.rel{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:16px;gap:10px!important}.rel>*{flex:0 0 250px;scroll-snap-align:start}.ret.rel a{display:block;flex-basis:168px}.ret.rel .pic{margin-bottom:8px}.ret.rel .pic svg{height:100px}}
+.tr{display:flex;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:10px;margin:8px -16px 0;padding:0 16px}.tr a{flex:0 0 82px;font-size:13px}.tr span{border-radius:99px;width:76px;height:76px;margin:0 auto 6px;padding:0}.tr img{border-radius:99px;height:100%}.tr svg{height:54px}
+.rel{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:16px;gap:10px!important}.rel>*{flex:0 0 165px;scroll-snap-align:start}.ret.rel a{display:block;flex-basis:168px}.ret.rel .pic{margin-bottom:8px}.ret.rel .pic svg{height:100px}}
 .oq{background:#fff;color:var(--ink)}.ad .step{background:#fff;color:var(--ink)}.ad .step button{color:inherit}.ad.och .step{background:var(--blue);color:#fff}
 .dots{display:flex;justify-content:center;gap:0;margin-top:2px}.dots button{background:none;min-height:32px;padding:0 5px}.dots i{display:block;width:8px;height:8px;border-radius:9px;background:#c3cae6}.dots [aria-current] i{width:22px;background:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,46%),1fr));gap:20px 14px}
 .p{display:flex;flex-direction:column}.p>a{text-decoration:none}.p>a:hover h3{text-decoration:underline}
-.pic{background:var(--tile);border-radius:12px;padding:10px;margin-bottom:8px}.pic svg{display:block;height:clamp(104px,13vw,150px);margin:auto}
+.pic{background:var(--tile);border-radius:12px;padding:10px;margin-bottom:8px}.pic:has(img){padding:0;overflow:hidden;background:#eee}.pic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;transition:transform .3s}.p:hover .pic img{transform:scale(1.04)}.two .pic img{aspect-ratio:4/5;border-radius:14px}.gal{display:flex;gap:8px;margin-top:8px}.gal img{width:84px;height:84px;object-fit:cover;border-radius:10px;cursor:pointer}.ul{display:block;font-size:13px;color:#1c6b4a;font-weight:600;margin-top:2px}.trio img{flex:0 1 31%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin:0 3px}#wl img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}.im img{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}.tr img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.duo img{width:clamp(110px,15vw,180px);aspect-ratio:1;object-fit:cover;border-radius:12px;flex:none}
+.pic svg{display:block;height:clamp(104px,13vw,150px);margin:auto}
 .p p{font-size:14px;line-height:1.4;color:var(--soft);margin:2px 0 8px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;min-height:44px}.row b{font-size:16px;white-space:nowrap}.row>button{width:44px;padding:0;font-size:24px;font-weight:400}
 .step{display:inline-flex;align-items:center;background:var(--blue);color:#fff;border-radius:10px;font-weight:600}.step button{min-width:40px;padding:0;font-size:20px;background:none}.step span{min-width:18px;text-align:center}
@@ -99,7 +100,9 @@ nav .nq{display:flex;justify-content:center;background:var(--blue);color:#fff;bo
 .promo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
 .promo article{display:flex;flex-direction:column;align-items:flex-start;border-radius:14px;padding:16px 18px 18px;background:var(--tile)}.promo .cta2{margin-top:auto;padding-top:12px}
 .trio{display:flex;justify-content:center;width:100%;margin-bottom:8px}.trio svg{flex:0 1 112px;margin:0 -8px}
-.promo p{margin:2px 0 8px;color:var(--soft);font-size:15px}.pr{font:700 24px/1 "Golos Text",sans-serif;margin-right:8px}.promo s{white-space:nowrap;display:inline-block;color:var(--soft)}
+.promo p{margin:2px 0 8px;color:var(--soft);font-size:15px}.pr{font:700 24px/1 "Golos Text",sans-serif;margin-right:8px}.promo.rel>*{flex-basis:240px}.trio img:only-child{flex:0 1 60%;max-width:170px}.trio img{min-width:0}.pr{white-space:nowrap;font-size:22px!important}
+.es{display:block;font-size:13px;font-weight:400;color:var(--soft);text-decoration:line-through}.row b.ch,.big.ch{color:#c3243a}.muddat{font-size:13px;color:#c3243a;font-weight:600;margin-top:6px}.ok-x{color:#1c6b4a!important}
+.promo s{white-space:nowrap;display:inline-block;color:var(--soft)}
 .ret{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px 14px}
 .ret a{text-decoration:none}.ret a:hover h3{text-decoration:underline}.ret p{color:var(--soft);font-size:14px;margin-top:2px}
 @media(max-width:560px){.ret{gap:10px}.ret a{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;align-items:center}.ret .pic{grid-row:1/3;margin:0;padding:6px}.ret .pic svg{height:78px;max-width:100%}.ret h3{align-self:end}.ret p{align-self:start}}
@@ -107,17 +110,17 @@ nav .nq{display:flex;justify-content:center;background:var(--blue);color:#fff;bo
 <main class="view" id="v-bosh"><section class="band" style="padding-top:14px"><div class="w">
 <form id="izla" role="search"><input id="qh" type="search" placeholder="Mahsulot qidirish" aria-label="Mahsulot qidirish" enterkeyhint="search"><button class="ic" type="submit" aria-label="Qidirish"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button></form>
 <div class="ads js" id="ads" tabindex="0" role="region" aria-label="Takliflar">
-<div class="ad" style="background:#2342c4;color:#fff"><div><h1>Naturelle sut mahsulotlari</h1><p>Sut, qaymoq, qatiq, pishloq va shirinliklar. Chakana va ulgurji.</p><a class="btn oq" href="#mahsulotlar">Mahsulotlar</a></div><div class="im"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#shisha" style="--c:#d92f45"/></svg><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pishloq" style="--c:#2342c4"/></svg></div></div>
-<div class="ad och" style="background:#f6e7cf"><div><h2>Nonushta to‘plami</h2><p style="margin-bottom:0">Sut, qaymoq va sariyog‘</p><div class="narx">55 000 so‘m<s>62 000</s></div><span data-cta="a1"></span></div><div class="im"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#qaymoq" style="--c:#2342c4"/></svg><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#sariyog" style="--c:#2342c4"/></svg></div></div>
-<div class="ad" style="background:#a91f35;color:#fff"><div><h2>6 litr sut 5 litr narxida</h2><div class="narx">60 000 so‘m<s>72 000</s></div><span data-cta="a3"></span></div><div class="im"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#shisha" style="--c:#2342c4"/></svg><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#shisha" style="--c:#2342c4"/></svg><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#shisha" style="--c:#2342c4"/></svg></div></div>
+<div class="ad" style="background:#2342c4;color:#fff"><div><h1>Naturelle sut mahsulotlari</h1><p>Qatiq, yogurt, qaymoq, sariyog‘ va pishloq. Chakana va ulgurji narxlarda.</p><a class="btn oq" href="#mahsulotlar">Mahsulotlar</a></div><div class="im"><img src="img/qatiq3.jpg" alt="Yog‘li qatiq"></div></div>
+<div class="ad" style="background:#dfe6f7"><div><h2>Yunon yogurti</h2><p style="margin-bottom:0">Shakarsiz, oqsilga boy, 200 g</p><div class="narx" data-narx="yunon"></div><span data-cta="yunon"></span></div><div class="im"><img src="img/yunon-banner.jpg" alt="Yunon yogurti"></div></div>
+<div class="ad" style="background:#1c6b4a;color:#fff"><div><h2>Ulgurji narxlar</h2><p>Do‘kon va kafelar uchun har bir mahsulotga alohida narx.</p><a class="btn oq" href="#ulgurji">So‘rov yuborish</a></div><div class="im"><img src="img/sariyog4.jpg" alt="Sariyog‘"></div></div>
 </div><div class="dots" id="dots"><button type="button" aria-label="1-taklif" aria-current="true"><i></i></button><button type="button" aria-label="2-taklif"><i></i></button><button type="button" aria-label="3-taklif"><i></i></button></div>
-<div class="tr"><a href="#mahsulotlar" data-t="Ichimliklar"><span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#shisha" style="--c:#2342c4"/></svg></span>Ichimliklar</a><a href="#mahsulotlar" data-t="Qaymoq"><span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#qaymoq" style="--c:#2342c4"/></svg></span>Qaymoq</a><a href="#mahsulotlar" data-t="Qatiq va suzma"><span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#stakan" style="--c:#1d8f8a"/><text x="99" y="137" text-anchor="middle" fill="#fff" font-family="Golos Text,sans-serif" font-weight="700" font-size="20">Qatiq</text></svg></span>Qatiq va suzma</a><a href="#mahsulotlar" data-t="Sariyog‘ va pishloq"><span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#pishloq" style="--c:#2342c4"/></svg></span>Pishloq va sariyog‘</a><a href="#mahsulotlar" data-t="Shirinliklar"><span><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#muz" style="--c:#2342c4"/></svg></span>Shirinliklar</a></div>
+<div class="tr"><a href="#mahsulotlar" data-t="Qatiq"><span><img src="img/qatiq1.jpg" alt=""></span>Qatiq</a><a href="#mahsulotlar" data-t="Chakki va tvorog"><span><img src="img/tvorog.jpg" alt=""></span>Chakki va tvorog</a><a href="#mahsulotlar" data-t="Yogurtlar"><span><img src="img/malina.jpg" alt=""></span>Yogurtlar</a><a href="#mahsulotlar" data-t="Qaymoq va sariyog‘"><span><img src="img/qaymoq200.jpg" alt=""></span>Qaymoq va sariyog‘</a><a href="#mahsulotlar" data-t="Pishloq"><span><img src="img/pishloq.jpg" alt=""></span>Pishloq</a></div>
 </div></section>
-<section class="band" style="padding-top:6px"><div class="w"><div class="top"><h2>Aksiyalar</h2><a href="#aksiyalar">Hammasi</a></div><div class="promo rel js" id="ha"></div></div></section>
+<section class="band" style="padding-top:6px" id="s-ak" hidden><div class="w"><div class="top"><h2>Aksiyalar</h2><a href="#aksiyalar">Hammasi</a></div><div class="promo rel js" id="ha"></div></div></section>
+<section class="band" style="padding-top:6px"><div class="w"><div class="top"><h2>Ommabop mahsulotlar</h2><a href="#mahsulotlar">Hammasi</a></div><div class="grid rel js" id="hp"></div></div></section>
 <section class="band" style="padding-top:0"><div class="w duo">
-<a href="#m-mozzarella" style="background:#1c6b4a;color:#fff"><div><h2>Pitsa uchun mozzarella</h2><p>Yumshoq va yaxshi eriydi</p><b>36 000 so‘m</b></div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mozza" style="--c:#2342c4"/></svg></a>
-<a href="#ulgurji" style="background:var(--ink);color:#fff"><div><h2>Ulgurji xarid</h2><p>Do‘kon, kafe va oshxonalar uchun</p><b>So‘rov yuborish</b></div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#shisha" style="--c:#d92f45"/></svg></a></div></section>
-<section class="band sky"><div class="w"><div class="top"><h2>Retseptlar</h2><a href="#retseptlar">Hammasi</a></div><div class="ret rel oqp" id="hr"></div></div></section>
+<a href="#m-pishloq" style="background:#f3c623;color:#16256b"><div><h2>Golland pishlog‘i</h2><p>Qattiq, 45% yog‘li</p><b data-narx="pishloq"></b></div><img src="img/pishloq.jpg" alt="Golland pishlog‘i"></a>
+<a href="#ulgurji" style="background:var(--ink);color:#fff"><div><h2>Ulgurji xarid</h2><p>Do‘kon, kafe va oshxonalar uchun</p><b>So‘rov yuborish</b></div><img src="img/qatiq1.jpg" alt="Qatiq"></a></div></section>
 </main>
 
 <style>.chips{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;margin:14px 0 18px;padding:2px}.chips button{flex:none;font-size:15px}.chips button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);padding:9px 14px}.chips button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}.fil{display:flex;flex-wrap:wrap;gap:10px}.fil>*{flex:1 1 140px}</style>
@@ -129,27 +132,25 @@ nav .nq{display:flex;justify-content:center;background:var(--blue);color:#fff;bo
 <style>.yol{font-size:14px;margin-bottom:12px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px 48px;align-items:start}.two .pic{margin:0}.two .pic svg{height:clamp(170px,26vw,320px)}.two h2{font-size:19px;margin:20px 0 6px}.big{font:700 28px/1 "Golos Text",sans-serif;margin:14px 0}</style>
 <main class="view" id="v-mahsulot" hidden><section class="band"><div class="w js" id="pd"></div></section><section class="band sky"><div class="w"><h2 style="margin-bottom:22px">O‘xshash mahsulotlar</h2><div class="grid js" id="rel"></div></div></section></main>
 
-<main class="view" id="v-aksiyalar" hidden><section class="band"><div class="w"><h1>Aksiyalar</h1><p class="lead">To‘plam narxi mahsulotlarni alohida olgandagidan past.</p><div class="promo js" id="promo" style="margin-top:28px"></div></div></section></main>
 
-<main class="view" id="v-retseptlar" hidden><section class="band"><div class="w"><h1>Retseptlar</h1><p class="lead">Naturelle mahsulotlari bilan tayyorlanadigan taomlar.</p><div class="ret" id="rl" style="margin-top:28px"></div></div></section></main>
-<main class="view" id="v-retsept" hidden><section class="band"><div class="w js" id="rd"></div></section></main>
 
 <style>#wl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 32px}#wl label{display:flex;align-items:center;gap:12px;margin:0;padding:4px 0;font-weight:500;border-bottom:1px solid var(--line)}#wl svg{width:36px;flex:none}#wl input{width:76px;margin:0 0 0 auto;flex:none}</style>
+<main class="view" id="v-aksiyalar" hidden><section class="band"><div class="w"><h1>Aksiyalar</h1><p class="lead">Amaldagi chegirmalar va to‘plamlar.</p><div class="promo js" id="promo" style="margin-top:20px"></div></div></section></main>
 <main class="view" id="v-ulgurji" hidden><section class="band"><div class="w"><h1>Ulgurji xarid</h1><p class="lead">Do‘kon, kafe, oshxona va muassasalar uchun. Kerakli miqdorni kiriting, narx va yetkazish shartlari bo‘yicha siz bilan bog‘lanamiz.</p>
 <div class="two" style="margin-top:20px"><div><h2 style="margin-top:8px">Mahsulot va miqdor</h2><div id="wl"></div></div>
-<div><h2 style="margin-top:8px">Ma’lumotlaringiz</h2><label>Do‘kon yoki muassasa nomi<input id="u-nom" data-s autocomplete="organization"></label><label>Turi<select id="u-tur" data-s><option>Do‘kon</option><option>Kafe yoki oshxona</option><option>Bog‘cha yoki maktab</option><option>Boshqa</option></select></label><label>Yetkazish davriyligi<select id="u-dav" data-s><option>Har kuni</option><option>Haftada 2-3 marta</option><option>Haftada bir marta</option><option>Bir martalik</option></select></label><label>Telefon raqamingiz<input id="u-tel" data-s type="tel" autocomplete="tel" placeholder="+998"></label><p class="err" id="u-err" role="alert"></p><a class="btn" id="u-send" target="_blank" rel="noopener" href="#">So‘rov yuborish</a></div></div></div></section></main>
+<div><h2 style="margin-top:8px">Ma’lumotlaringiz</h2><label>Do‘kon yoki muassasa nomi<input id="u-nom" data-s autocomplete="organization"></label><label>Turi<select id="u-tur" data-s><option>Do‘kon</option><option>Kafe yoki oshxona</option><option>Bog‘cha yoki maktab</option><option>Boshqa</option></select></label><label>Yetkazish davriyligi<select id="u-dav" data-s><option>Har kuni</option><option>Haftada 2-3 marta</option><option>Haftada bir marta</option><option>Bir martalik</option></select></label><label>Telefon raqamingiz<input id="u-tel" data-s type="tel" autocomplete="tel" placeholder="+998"></label><p class="err" id="u-err" role="alert"></p><button class="btn" id="u-send" type="button">So‘rov yuborish</button></div></div></div></section></main>
 
 <style>.fakt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:0 32px;margin-top:22px}.fakt div{border-top:1px solid var(--line);padding:12px 0;font-size:14px;color:var(--soft)}.fakt b{display:block;font-size:17px;font-weight:600;color:var(--ink)}.matn p{max-width:66ch}.matn p+p{margin-top:12px}.ust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px 40px;margin-top:16px}.ust p{font-size:15px;color:var(--soft);margin-top:3px}</style>
-<main class="view" id="v-haqida" hidden><section class="band"><div class="w two" style="align-items:center"><div class="matn"><h1 style="margin-bottom:14px">Korxona haqida</h1><p>Naturelle Xorazm viloyatining Xonqa tumanida sut mahsulotlari ishlab chiqaradi. Assortimentga sut va ichimliklar, qatiq, suzma, qaymoq, sariyog‘, pishloq hamda shirinliklar kiradi.</p><p>Mahsulotlar chakana va ulgurji sotiladi. Xonadonlar bilan bir qatorda do‘konlar, kafelar va oshxonalardan ham buyurtma qabul qilinadi.</p></div><div class="trio" id="har" style="margin:0"></div></div>
+<main class="view" id="v-haqida" hidden><section class="band"><div class="w two" style="align-items:center"><div class="matn"><h1 style="margin-bottom:14px">Korxona haqida</h1><p>Naturelle Xorazm viloyatining Xonqa tumanida sut mahsulotlari ishlab chiqaradi. Assortimentga yog‘li va yog‘siz qatiq, chakki, tvorog, yogurtlar, qaymoq, sariyog‘ va qattiq pishloq kiradi.</p><p>Mahsulotlar chakana va ulgurji sotiladi. Xonadonlar bilan bir qatorda do‘konlar, kafelar va oshxonalardan ham buyurtma qabul qilinadi.</p></div><div class="trio" id="har" style="margin:0"></div></div>
 <div class="w fakt"><div>Manzil<b>Xorazm viloyati, Xonqa</b></div><div>Ish vaqti<b>Har kuni 8:00–18:00</b></div><div>Telefon<b>+998 88 453 88 88</b></div></div></section>
-<section class="band sky"><div class="w"><h2>Assortiment</h2><div class="ust"><div><h3>Ichimliklar</h3><p>Sut, kefir, ayron, ryajenka, zardob</p></div><div><h3>Qaymoq</h3><p>Qaymoq, smetana, slivki</p></div><div><h3>Qatiq va suzma</h3><p>Qatiq, suzma, tvorog, qurt</p></div><div><h3>Sariyog‘ va pishloq</h3><p>Sariyog‘, pishloq, brinza, mozzarella</p></div><div><h3>Shirinliklar</h3><p>Yogurt, kakaoli sut, sirok, muzqaymoq</p></div></div><a class="btn" href="#mahsulotlar" style="margin-top:22px">Mahsulotlar</a></div></section>
-<section class="band"><div class="w"><h2>Hamkorlik</h2><div class="ust"><div><h3>Do‘konlar</h3><p>Doimiy yetkazib berish jadvali va ulgurji narx bo‘yicha kelishuv.</p></div><div><h3>Kafe va oshxonalar</h3><p>Oshxona uchun mozzarella, slivki, qatiq va sariyog‘.</p></div><div><h3>Muassasalar</h3><p>Bog‘cha, maktab va korxona oshxonalari uchun buyurtmalar.</p></div></div><a class="btn ghost" href="#ulgurji" style="margin-top:22px">Ulgurji xarid</a></div></section></main>
+<section class="band sky"><div class="w"><h2>Assortiment</h2><div class="ust"><div><h3>Qatiq</h3><p>Yog‘siz 1%, yog‘li 3,2%, chelakdagi qatiq</p></div><div><h3>Chakki va tvorog</h3><p>Chakki, tvorog 1 kg</p></div><div><h3>Yogurtlar</h3><p>Yunon, malinali va ichimlik yogurtlari</p></div><div><h3>Qaymoq va sariyog‘</h3><p>Qaymoq 200 g va 410 g, sariyog‘ 200 g va 400 g</p></div><div><h3>Pishloq</h3><p>Golland qattiq pishlog‘i</p></div></div><a class="btn" href="#mahsulotlar" style="margin-top:22px">Mahsulotlar</a></div></section>
+<section class="band"><div class="w"><h2>Hamkorlik</h2><div class="ust"><div><h3>Do‘konlar</h3><p>Doimiy yetkazib berish jadvali va ulgurji narx bo‘yicha kelishuv.</p></div><div><h3>Kafe va oshxonalar</h3><p>Oshxona uchun qatiq, chakki, qaymoq va sariyog‘.</p></div><div><h3>Muassasalar</h3><p>Bog‘cha, maktab va korxona oshxonalari uchun buyurtmalar.</p></div></div><a class="btn ghost" href="#ulgurji" style="margin-top:22px">Ulgurji xarid</a></div></section></main>
 
 <style>details{border-bottom:1px solid var(--line);padding:6px 0}summary{font-weight:600;font-size:16px;padding:12px 0;cursor:pointer}details p{padding:0 0 14px;max-width:68ch}</style>
 <main class="view" id="v-savollar" hidden><section class="band"><div class="w"><h1 style="margin-bottom:20px">Savol-javob</h1>
 <details open><summary>Buyurtma qanday beriladi?</summary><p>Mahsulotlarni savatga qo‘shing, ism va telefon raqamingizni kiriting. Buyurtmalar Telegram orqali qabul qilinadi.</p></details>
 <details><summary>Telefon orqali buyurtma bersa bo‘ladimi?</summary><p>Ha. +998 88 453 88 88, har kuni 8:00–18:00.</p></details>
-<details><summary>Yetkazib berish bormi?</summary><p>Buyurtmada manzilni ko‘rsating. Yetkazish vaqti va narxi buyurtma tasdiqlanganda kelishiladi.</p></details>
+<details><summary>Yetkazib berish bormi?</summary><p>Ha. Buyurtma berishda manzilingizni xaritada belgilaysiz, yetkazib berish narxi savatda ko‘rsatiladi.</p></details>
 <details><summary>To‘lov qanday amalga oshiriladi?</summary><p>To‘lov usuli buyurtma tasdiqlanganda kelishiladi.</p></details>
 <details><summary>Ulgurji sotiladimi?</summary><p>Ha. So‘rovni <a href="#ulgurji">ulgurji xarid</a> sahifasida qoldiring.</p></details></div></section></main>
 
@@ -157,10 +158,10 @@ nav .nq{display:flex;justify-content:center;background:var(--blue);color:#fff;bo
 <main class="view" id="v-aloqa" hidden><section class="band"><div class="w two"><div><h1>Aloqa</h1><dl>
 <div><dt>Telefon</dt><dd><a href="tel:+998884538888">+998 88 453 88 88</a></dd></div><div><dt>Ish vaqti</dt><dd>Har kuni 8:00–18:00</dd></div><div><dt>Manzil</dt><dd>Xorazm viloyati, Xonqa</dd></div></dl>
 <div class="cta"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=41.4683664,60.7599058">Google xaritada ochish</a><a class="btn ghost" target="_blank" rel="noopener" href="https://yandex.com/maps/?pt=60.7599058,41.4683664&z=16&l=map">Yandex xaritada ochish</a></div></div>
-<div class="sky" style="border-radius:14px;padding:clamp(16px,3vw,30px)"><h2 style="margin:0">Xabar yozing</h2><label>Ismingiz<input id="x-ism" data-s autocomplete="name"></label><label>Mavzu<select id="x-mavzu" data-s><option>Savol</option><option>Taklif</option><option>Shikoyat</option></select></label><label>Xabar<textarea id="x-matn" data-s rows="4"></textarea></label><p class="err" id="x-err" role="alert"></p><a class="btn" id="x-send" target="_blank" rel="noopener" href="#">Xabar yuborish</a></div></div></section></main>
+<div class="sky" style="border-radius:14px;padding:clamp(16px,3vw,30px)"><h2 style="margin:0">Xabar yozing</h2><label>Ismingiz<input id="x-ism" data-s autocomplete="name"></label><label>Mavzu<select id="x-mavzu" data-s><option>Savol</option><option>Taklif</option><option>Shikoyat</option></select></label><label>Xabar<textarea id="x-matn" data-s rows="4"></textarea></label><p class="err" id="x-err" role="alert"></p><button class="btn" id="x-send" type="button">Xabar yuborish</button></div></div></section></main>
 
 <style>footer{background:var(--ink);color:#fff;padding:26px max(5vw,16px);font-size:15px}footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px 28px}footer .w a{display:block;padding:6px 0;text-decoration:none}footer a:hover{text-decoration:underline}footer p{font-size:13px;color:#b9c3ea;margin-top:6px}@media(max-width:760px){footer .w{grid-template-columns:1fr 1fr}footer .w>div:first-child{grid-column:1/-1}}</style>
-<footer><div class="w"><div><a class="logo" href="#bosh">Naturelle</a><p>Mahsulot turlari, narxlar va aksiyalar namuna sifatida ko‘rsatilgan.</p></div><div><a href="#mahsulotlar">Mahsulotlar</a><a href="#aksiyalar">Aksiyalar</a><a href="#retseptlar">Retseptlar</a></div><div><a href="#haqida">Korxona haqida</a><a href="#ulgurji">Ulgurji xarid</a><a href="#savollar">Savol-javob</a></div><div><a href="#aloqa">Aloqa</a><a href="tel:+998884538888">+998 88 453 88 88</a></div></div></footer>
+<footer><div class="w"><div><a class="logo" href="#bosh">Naturelle</a><p>Sut mahsulotlari, Xonqa, Xorazm</p></div><div><a href="#bosh">Bosh sahifa</a><a href="#mahsulotlar">Mahsulotlar</a></div><div><a href="#haqida">Korxona haqida</a><a href="#ulgurji">Ulgurji xarid</a><a href="#savollar">Savol-javob</a></div><div><a href="#aloqa">Aloqa</a><a href="tel:+998884538888">+998 88 453 88 88</a></div></div></footer>
 
 <style>
 dialog{border:0;padding:22px;margin:0 0 0 auto;width:min(440px,100%);max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--ink);overflow:auto}dialog::backdrop{background:#0b1230aa}
@@ -168,98 +169,118 @@ dialog{border:0;padding:22px;margin:0 0 0 auto;width:min(440px,100%);max-width:n
 .tot{display:flex;justify-content:space-between;font-size:19px;font-weight:700;margin:16px 0}#form .btn,#form button{width:100%;margin-top:8px}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Savat</h2><button id="close" class="ghost" type="button">Yopish</button></div><div id="items" class="js"></div>
-<div id="form"><div class="tot"><span>Jami</span><span id="sum"></span></div>
-<label>Ismingiz<input id="ism" data-s autocomplete="name"></label><label>Telefon raqamingiz<input id="tel" data-s type="tel" autocomplete="tel" placeholder="+998"></label><label>Manzil (yetkazish kerak bo‘lsa)<input id="manzil" data-s autocomplete="street-address"></label><label>Izoh<textarea id="izoh" data-s rows="2"></textarea></label>
-<p id="err" class="err" role="alert"></p><a class="btn" id="send" target="_blank" rel="noopener" href="#">Buyurtma berish</a><button id="copy" class="ghost" type="button">Nusxa olish</button><p class="note" style="margin-top:10px">Buyurtmalar Telegram orqali qabul qilinadi.</p></div></dialog>
+<div id="tayyor" hidden style="text-align:center;padding:28px 0"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#1c6b4a"/><path d="M19 33l9 9 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin:12px 0 6px">Buyurtma qabul qilindi</h2><p id="tayyor-no"></p><p class="note" style="margin-top:8px">Tez orada siz bilan telefon orqali bog‘lanamiz.</p><button class="btn" id="tayyor-ok" type="button" style="margin-top:18px">Yaxshi</button></div>
+<div id="form"><div class="hs"><span>Mahsulotlar</span><span id="sum-m"></span></div><div class="hs"><span>Yetkazib berish</span><span id="sum-y"></span></div><div class="tot"><span>Jami</span><span id="sum"></span></div>
+<label>Ismingiz<input id="ism" data-s autocomplete="name"></label><label>Telefon raqamingiz<input id="tel" data-s type="tel" autocomplete="tel" placeholder="+998"></label><div class="joy"><b>Yetkazish manzili</b><p id="joy-holat" class="note">Joy hali belgilanmagan</p><button type="button" class="btn ghost" id="joy-btn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Xaritada belgilash</button></div><label>Mo‘ljal yoki izoh <span class="note">(uy, podyezd, qavat)</span><textarea id="izoh" data-s rows="2"></textarea></label>
+<p id="err" class="err" role="alert"></p><button class="btn" id="send" type="button">Buyurtma berish</button><p class="note" style="margin-top:10px">Buyurtma qabul qilingach, siz bilan telefon orqali bog‘lanamiz.</p></div></dialog>
 
+<dialog id="xdlg" aria-labelledby="xt"><div class="xh"><h2 id="xt">Manzilni belgilang</h2><button type="button" class="ghost" id="x-yop">Yopish</button></div>
+<p class="note xhint" id="x-hint">Xaritada uyingiz turgan joyni bosing yoki “Mening joyim”ni tanlang.</p>
+<div id="xmap"></div>
+<div class="xf"><button type="button" class="ghost" id="x-men"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Mening joyim</button><button type="button" id="x-ok" disabled>Shu joyni tanlash</button></div></dialog>
+<style>
+.hs{display:flex;justify-content:space-between;color:var(--soft);font-size:15px;margin-top:6px}
+.joy{margin-top:14px;padding:14px;border:1.5px solid var(--line);border-radius:12px}.joy .note{margin:4px 0 10px}.joy.bor{border-color:#1c6b4a;background:#f1faf4}.joy .btn{width:100%}
+#xdlg{width:100%;max-width:640px;height:100dvh;max-height:none;margin:auto;padding:0;border:0;display:none;flex-direction:column;background:#fff}#xdlg[open]{display:flex}
+@media(min-width:700px){#xdlg{height:86vh;border-radius:16px;margin-top:5vh}}
+.xh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px}.xh h2{font-size:19px}.xhint{padding:0 16px 8px}
+#xmap{flex:1;min-height:260px;background:#e9edf3}
+.xf{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.pin{width:34px;height:44px}.pin svg{display:block;filter:drop-shadow(0 3px 3px #0004)}
+.leaflet-container{font:inherit}
+</style>
+<script src="api.js"></script>
 <script>
 {
-// ===== SOZLAMALAR: shu yerni o'zgartiring =====
-const TELEGRAM = "+998884538888"; // raqam yoki username, masalan "naturelle_xonqa" (@ belgisiz)
-// rasm: shisha, stakan, qaymoq, qurt, aqurt, sariyog, pishloq, banka, brinza, mozza, sirok, muz | yorliq: idishdagi yozuv | c: yorliq rangi | sut: shisha ichidagi rang | fon: kartochka foni
+// Mahsulotlar, narxlar va aksiyalar boshqaruv panelidan (admin.html) keladi. Quyidagi ro‘yxat faqat server javob bermasa ko‘rsatiladi.
 const MAHSULOT = [
- {id:"sut",nom:"Sut",hajm:"1 litr",narx:12000,tur:"Ichimliklar",izoh:"Choyga, bo‘tqaga va ichishga",rasm:"shisha",c:"#2342c4",fon:"#dcecfb",mos:["Sutli choy va kofe","Guruchli yoki suli bo‘tqasi","Xamir va krem"]},
- {id:"qaymoq",nom:"Qaymoq",hajm:"250 g",narx:18000,tur:"Qaymoq",izoh:"Issiq non bilan nonushtaga",rasm:"qaymoq",fon:"#fde8df",mos:["Issiq non va asal bilan","Choy yoniga","Shirin pishiriqlarga"]},
- {id:"qatiq",nom:"Qatiq",hajm:"500 g",narx:10000,tur:"Qatiq va suzma",izoh:"Sho‘rva, manti va salatga",rasm:"stakan",c:"#1d8f8a",fon:"#d9f2ee",mos:["Shivit oshi va manti ustiga","Mastava va mosh xo‘rdaga","Sarimsoqli sousga"]},
- {id:"smetana",nom:"Smetana",hajm:"300 g",narx:15000,tur:"Qaymoq",izoh:"Quyuq, taom va pishiriqqa",rasm:"stakan",c:"#d92f45",fon:"#fde3e8",mos:["Tuxum barak va chuchvaraga","Borsh va salatga","Tort kremiga"]},
- {id:"kefir",nom:"Kefir",hajm:"1 litr",narx:13000,tur:"Ichimliklar",izoh:"Ichishga va xamirga",rasm:"shisha",c:"#2c8a4d",fon:"#e2f3d8",mos:["Kechki yengil ichimlik","Quymoq va pirog xamiri","Go‘shtni marinadlashga"]},
- {id:"suzma",nom:"Suzma",hajm:"400 g",narx:20000,tur:"Qatiq va suzma",izoh:"Chalop va gazaklar uchun",rasm:"stakan",c:"#2342c4",fon:"#e4e8fd",mos:["Chalop","Ko‘kat va sarimsoqli gazak","Non ustiga surtishga"]},
- {id:"tvorog",nom:"Tvorog",hajm:"400 g",narx:22000,tur:"Qatiq va suzma",izoh:"Sirniki, blin va nonushtaga",rasm:"stakan",c:"#8a3fa0",fon:"#f1e4f7",mos:["Sirniki","Blin ichiga","Meva va asal bilan"]},
- {id:"sariyog",nom:"Sariyog‘",hajm:"200 g",narx:32000,tur:"Sariyog‘ va pishloq",izoh:"Nonga va pishiriqqa",rasm:"sariyog",fon:"#d9f2ee",mos:["Non va tost","Bo‘tqa ustiga","Pechenye va pirog"]},
- {id:"pishloq",nom:"Pishloq",hajm:"300 g",narx:38000,tur:"Sariyog‘ va pishloq",izoh:"Buterbrod va issiq taomga",rasm:"pishloq",fon:"#dcecfb",mos:["Buterbrod","Pitsa va zapekanka","Makaron ustiga"]},
- {id:"ayron",nom:"Ayron",hajm:"0,5 litr",narx:8000,tur:"Ichimliklar",izoh:"Issiq kunda, palov yoniga",rasm:"shisha",c:"#e0663a",fon:"#fde8df",mos:["Palov va kabob yoniga","Issiq kunda chanqoqqa","Somsa bilan"]},
- {id:"qurt",nom:"Qurt",hajm:"200 g",narx:14000,tur:"Qatiq va suzma",izoh:"Sho‘r gazak, choy yoniga",rasm:"qurt",fon:"#fff3c9",mos:["Yo‘lga gazak","Choy yoniga","Ezib, sho‘rvaga"]},
- {id:"slivki",nom:"Slivki",hajm:"0,5 litr",narx:24000,tur:"Qaymoq",izoh:"Kofe, krem va souslarga",rasm:"shisha",c:"#b9781a",fon:"#fff3c9",mos:["Kofe va kakaoga","Ko‘pirtirib krem qilishga","Qo‘ziqorinli sous va sho‘rvaga"]},
- {id:"ryajenka",nom:"Ryajenka",hajm:"0,5 litr",narx:11000,tur:"Ichimliklar",izoh:"Dimlangan sutdan, mayin ta’mli",rasm:"shisha",c:"#a3602b",sut:"#f6e4cb",fon:"#fde8df",mos:["Kechki yengil ichimlik","Pechenye va bulochka bilan","Meva bilan ko‘pirtirishga"]},
- {id:"zardob",nom:"Sut zardobi",yorliq:"Zardob",hajm:"1 litr",narx:6000,tur:"Ichimliklar",izoh:"Xamir va okroshkaga",rasm:"shisha",c:"#5f8f1f",sut:"#f5f6d8",fon:"#e2f3d8",mos:["Non va quymoq xamiri","Okroshka","Meva sharbati bilan ichishga"]},
- {id:"yogurtich",nom:"Ichimlik yogurt",yorliq:"Yogurt",hajm:"0,5 litr",narx:14000,tur:"Shirinliklar",izoh:"Qulupnayli, maktabga ham qulay",rasm:"shisha",c:"#cf3f6d",sut:"#fbd5df",fon:"#fde3e8",mos:["Bolalar tushligiga","Yo‘lda ichishga","Yorma va musli bilan"]},
- {id:"kakao",nom:"Kakaoli sut",yorliq:"Kakao",hajm:"0,5 litr",narx:13000,tur:"Shirinliklar",izoh:"Sovuq ham, issiq ham mazali",rasm:"shisha",c:"#5f3621",sut:"#c99f80",fon:"#f1e4f7",mos:["Nonushtaga bulochka bilan","Isitib, issiq kakao qilib","Muzqaymoqli kokteylga"]},
- {id:"yogurt",nom:"Quyuq yogurt",yorliq:"Yogurt",hajm:"200 g",narx:9000,tur:"Shirinliklar",izoh:"Shaftolili, qoshiqda yeyiladigan",rasm:"stakan",c:"#e0663a",fon:"#fff3c9",mos:["Yengil nonushta","Meva va yong‘oq bilan","Bolalar uchun shirinlik"]},
- {id:"sirok",nom:"Shokoladli sirok",hajm:"45 g",narx:5000,tur:"Shirinliklar",izoh:"Ichi tvorog, usti shokolad",rasm:"sirok",fon:"#fde3e8",mos:["Choy yoniga","Maktab sumkasiga","Kichik shirinlik sifatida"]},
- {id:"muzqaymoq",nom:"Plombir muzqaymoq",hajm:"100 g",narx:7000,tur:"Shirinliklar",izoh:"Vafli stakanda, qaymoqli",rasm:"muz",fon:"#dcecfb",mos:["Issiq kunda","Meva va murabbo bilan","Kakaoli sutga qo‘shib"]},
- {id:"kokat",nom:"Ko‘katli suzma",yorliq:"Ko‘katli",hajm:"250 g",narx:16000,tur:"Qatiq va suzma",izoh:"Shivit va sarimsoqli",rasm:"stakan",c:"#2c8a4d",fon:"#e2f3d8",mos:["Issiq non ustiga","Kartoshka va kabob yoniga","Sabzavotga sous o‘rnida"]},
- {id:"achchiqqurt",nom:"Qalampirli qurt",hajm:"200 g",narx:15000,tur:"Qatiq va suzma",izoh:"Achchiqroq, xushbo‘y",rasm:"aqurt",fon:"#fde3e8",mos:["Yo‘lga gazak","Mehmonga dasturxonga","Sovuq ichimlik yoniga"]},
- {id:"eritilgan",nom:"Eritilgan sariyog‘",hajm:"450 g",narx:70000,tur:"Sariyog‘ va pishloq",izoh:"Palov va qovurmaga",rasm:"banka",fon:"#dcecfb",mos:["Palov va shirguruchga","Qovurma taomlarga","Qatlama va patir xamiriga"]},
- {id:"brinza",nom:"Brinza",hajm:"300 g",narx:30000,tur:"Sariyog‘ va pishloq",izoh:"Sho‘rroq, yumshoq pishloq",rasm:"brinza",fon:"#e2f3d8",mos:["Yangi sabzavotli salatga","Somsa va pirog ichiga","Non va pomidor bilan"]},
- {id:"mozzarella",nom:"Mozzarella",hajm:"250 g",narx:36000,tur:"Sariyog‘ va pishloq",izoh:"Yumshoq, yaxshi eriydigan",rasm:"mozza",fon:"#fde8df",mos:["Pitsa ustiga","Pomidor va rayhonli salatga","Issiq buterbrodga"]},
- {id:"eritma",nom:"Eritma pishloq",yorliq:"Pishloq",hajm:"200 g",narx:19000,tur:"Sariyog‘ va pishloq",izoh:"Nonga oson surtiladi",rasm:"stakan",c:"#c98a12",fon:"#e4e8fd",mos:["Nonushtada nonga","Pishloqli sho‘rvaga","Makaron sousiga"]}
+ {id:"yunon",nom:"Yunon yogurti",hajm:"200 g",narx:7000,opt:6000,tur:"Yogurtlar",izoh:"Uzumli, shakarsiz, oqsilga boy",img:"yunon",mos:["Yengil va to‘yimli nonushta","Meva va yong‘oq bilan","Sport mashg‘ulotidan keyin"]},
+ {id:"malina",nom:"Malinali yogurt",hajm:"200 g",narx:7000,opt:6000,tur:"Yogurtlar",izoh:"Malina bo‘lakchalari bilan",img:"malina",mos:["Nonushta va tushlikka","Bolalar uchun shirinlik","Musli va yorma bilan"]},
+ {id:"ichyog",nom:"Ichimlik yogurti",hajm:"",narx:10000,opt:9000,tur:"Yogurtlar",izoh:"Shaftoli, qulupnay va banan ta’mlari",img:"ichyog",extra:["ichyog-2","ichyog-3"],mos:["Yo‘lda va ishda ichishga","Bolalar tushligiga","Sovutib ichiladi"]},
+ {id:"yog250",nom:"Ichimlik yogurti",hajm:"250 g",narx:6000,opt:5000,tur:"Yogurtlar",izoh:"Shaftoli va banan ta’mlari",img:"yog250",extra:["yog250-2"],mos:["Maktab sumkasiga","Kichik tamaddi uchun","Sovutib ichiladi"]},
+ {id:"yog1l",nom:"Ichimlik yogurti",hajm:"1 litr",narx:17000,opt:16000,tur:"Yogurtlar",izoh:"Banan va shaftoli ta’mlari",img:"yog1l",extra:["yog1l-2"],mos:["Butun oila uchun","Nonushta va tamaddiga","Sovutib ichiladi"]},
+ {id:"qatiq1",nom:"Yog‘siz qatiq",hajm:"1 litr",narx:7000,opt:5500,tur:"Qatiq",izoh:"1% yog‘li, yengil",img:"qatiq1",mos:["Ichishga va ayron qilishga","Sho‘rva va mantiga","Sarimsoqli sousga"]},
+ {id:"qatiq3",nom:"Yog‘li qatiq",hajm:"1000 g",narx:9000,opt:8000,tur:"Qatiq",izoh:"3,2% yog‘li, quyuq",img:"qatiq3",mos:["Shivit oshi va manti ustiga","Mastava va mosh xo‘rdaga","Tuxum barakka"]},
+ {id:"chelak",nom:"Chelakdagi qatiq",hajm:"1000 g",narx:11000,opt:10000,tur:"Qatiq",izoh:"3,2% yog‘li, qopqoqli chelakda",img:"chelak",mos:["Oilaviy dasturxonga","Oshxona va kafelar uchun","Chalop va ayron uchun"]},
+ {id:"chakki",nom:"Chakki",hajm:"",narx:14000,opt:14000,tur:"Chakki va tvorog",izoh:"Quyuq, suzilgan qatiq",img:"chakki",mos:["Chalop","Ko‘kat va sarimsoqli gazak","Issiq non bilan"]},
+ {id:"tvorog",nom:"Tvorog",hajm:"1 kg",narx:33000,opt:32000,tur:"Chakki va tvorog",izoh:"Donador, yangi tvorog",img:"tvorog",mos:["Sirniki va zapekanka","Chuchvara va blin ichiga","Meva va asal bilan nonushta"]},
+ {id:"qaymoq200",nom:"Qaymoq",hajm:"200 g",narx:13000,opt:12000,tur:"Qaymoq va sariyog‘",izoh:"45% yog‘li",img:"qaymoq200",mos:["Nonushtaga issiq non bilan","Choy yoniga","Bir oilaga bir kunlik"]},
+ {id:"qaymoq",nom:"Qaymoq",hajm:"410 g",narx:25000,opt:24000,tur:"Qaymoq va sariyog‘",izoh:"45% yog‘li",img:"qaymoq",mos:["Issiq non va asal bilan","Choy yoniga","Shirin pishiriqlarga"]},
+ {id:"sariyog2",nom:"Sariyog‘",hajm:"200 g",narx:20000,opt:19000,tur:"Qaymoq va sariyog‘",izoh:"Smetanali, 82,5% yog‘li",img:"sariyog2",mos:["Non va tost","Bo‘tqa ustiga","Pishiriqlarga"]},
+ {id:"sariyog4",nom:"Sariyog‘",hajm:"400 g",narx:40000,opt:38000,tur:"Qaymoq va sariyog‘",izoh:"Smetanali, 82,5% yog‘li",img:"sariyog4",mos:["Palov va qovurmaga","Qatlama va patir xamiriga","Oilaviy dasturxonga"]},
+ {id:"pishloq",nom:"Golland pishlog‘i",hajm:"",narx:75000,tur:"Pishloq",izoh:"Qattiq pishloq, 45% yog‘li",img:"pishloq",mos:["Buterbrod va tost","Issiq taom va makaron ustiga","Mehmon dasturxoniga"]}
 ];
-const AKSIYA = [
- {id:"a1",fon:"#fde3e8",nom:"Nonushta to‘plami",izoh:"Sut, qaymoq va sariyog‘",ichida:["sut","qaymoq","sariyog"],eski:62000,narx:55000},
- {id:"a2",fon:"#d9f2ee",nom:"Chalop to‘plami",izoh:"Qatiq, suzma va ayron",ichida:["qatiq","suzma","ayron"],eski:38000,narx:33000},
- {id:"a3",fon:"#dcecfb",nom:"6 litr sut, 5 litr narxida",izoh:"Katta oila uchun 1 litrdan 6 ta shisha",ichida:["sut","sut","sut"],eski:72000,narx:60000}
-];
-const RETSEPT = [
- {id:"tuxumbarak",nom:"Tuxum barak",izoh:"Xorazmning tuxumli, yupqa xamirli taomi",vaqt:"50 daqiqa",kishi:4,rasm:"f-barak",fon:"#fde3e8",kerak:["smetana","sut"],masalliq:["Un: 3 stakan","Suv: 1 stakanga yaqin","Tuxum: 6 ta","Sut: 150 ml","O‘simlik yog‘i: 3 osh qoshiq","Tuz","Smetana: ustiga"],qadam:["Un, suv va tuzdan qattiqroq xamir qoring, 20 daqiqa dam bering.","Tuxumni sut, yog‘ va tuz bilan aralashtiring.","Xamirni yupqa yoying, uzun tasmalarga kesing. Tasmani ikki buklab, yon chetlarini yopishtiring, bir tomoni ochiq xaltacha bo‘lsin.","Qaynab turgan sho‘r suvni tayyorlab qo‘ying. Har xaltachaga ozgina tuxumli aralashma quyib, og‘zini tez yoping va darrov suvga soling.","Yuzasiga chiqqach yana 4-5 daqiqa, ichidagi tuxum to‘liq quyulguncha qaynating. Smetana bilan torting."]},
- {id:"shivit",nom:"Shivit oshi",izoh:"Shivitli yashil ugra, ustida qatiq",vaqt:"1 soat 20 daqiqa",kishi:4,rasm:"f-shivit",fon:"#d9f2ee",kerak:["qatiq"],masalliq:["Shivit: 2 katta bog‘","Un: 3 stakan","Tuxum: 1 ta","Mol go‘shti: 400 g","Kartoshka: 3 ta","Sabzi: 2 ta","Piyoz: 2 ta","Tomat pastasi: 1 osh qoshiq","Qatiq: 500 g"],qadam:["Shivitni ozgina suv bilan maydalab, suvini siqib oling.","Un, tuxum, tuz va shivit suvidan yashil xamir qoring, 30 daqiqa dam bering.","Go‘shtni piyoz bilan qovuring, sabzi, kartoshka va tomat qo‘shing. Suv quyib, yumshaguncha dimlang.","Xamirni yupqa yoyib, ingichka ugra kesing va sho‘r suvda 3-4 daqiqa qaynating.","Ugrani likopga soling, ustiga qovurma va qatiq quying."]},
- {id:"chalop",nom:"Chalop",izoh:"Issiq kunda sovuq, ko‘katli sho‘rva",vaqt:"15 daqiqa",kishi:4,rasm:"f-chalop",fon:"#e2f3d8",kerak:["suzma","ayron"],masalliq:["Suzma: 400 g","Sovuq qaynagan suv yoki ayron: 1 litr","Bodring: 3 ta","Rediska: 6 ta","Ko‘k piyoz, kashnich, shivit","Tuz"],qadam:["Suzmani oz-ozdan suv yoki ayron qo‘shib, quyqasiz qilib suyultiring.","Bodring va rediskani mayda to‘g‘rang, ko‘katlarni maydalang.","Hammasini aralashtiring, tuzlang va sovutgichda 10 daqiqa tindiring."]},
- {id:"sirniki",nom:"Sirniki",izoh:"Tvorogdan nonushtalik quymoqchalar",vaqt:"25 daqiqa",kishi:3,rasm:"f-sirniki",fon:"#f1e4f7",kerak:["tvorog","smetana"],masalliq:["Tvorog: 400 g","Tuxum: 1 ta","Shakar: 2 osh qoshiq","Un: 3 osh qoshiq va sepishga","Bir chimdim tuz","Qovurishga yog‘"],qadam:["Tvorogni ezib, tuxum, shakar va tuz bilan aralashtiring.","Unni qo‘shing. Xamir yumshoq, lekin shakl oladigan bo‘lsin.","Qalin kulchalar yasab, unga belang.","Past olovda har tomonini 3-4 daqiqadan qizartiring. Smetana bilan torting."]},
- {id:"quymoq",nom:"Kefirli quymoq",izoh:"Ko‘pchigan, yumshoq quymoq",vaqt:"30 daqiqa",kishi:4,rasm:"f-quymoq",fon:"#fde8df",kerak:["kefir","sariyog"],masalliq:["Kefir: 500 ml","Un: 2 stakan","Tuxum: 1 ta","Shakar: 2 osh qoshiq","Soda: yarim choy qoshiq","Tuz","Qovurishga yog‘"],qadam:["Iliq kefirga sodani solib, 5 daqiqa kuting.","Tuxum, shakar, tuz va unni qo‘shib, quyuq xamir qiling.","Xamirni qoshiqda qizigan tovaga soling.","Ustida pufakchalar chiqqach ag‘daring va yana 1-2 daqiqa pishiring. Sariyog‘ bilan torting."]},
- {id:"sous",nom:"Sarimsoqli qatiq sousi",izoh:"Manti, kabob va sabzavotga",vaqt:"5 daqiqa",kishi:4,rasm:"f-sous",fon:"#dcecfb",kerak:["qatiq"],masalliq:["Quyuq qatiq: 300 g","Sarimsoq: 2 bo‘lak","Shivit yoki kashnich","Tuz va qora murch"],qadam:["Sarimsoqni tuz bilan ezib oling.","Qatiqqa sarimsoq, maydalangan ko‘kat va murchni qo‘shib aralashtiring.","Sovutgichda 10 daqiqa tindirsangiz, ta’mi ochiladi."]}
-];
-// ===== SOZLAMALAR TUGADI =====
-
-const $=i=>document.getElementById(i), som=n=>String(n).replace(/\B(?=(\d{3})+$)/g," ")+" so‘m";
-const top_=id=>[...MAHSULOT,...AKSIYA].find(x=>x.id===id), T=[...new Set(MAHSULOT.map(p=>p.tur))];
-const art=r=>`<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#${r}"/></svg>`;
-const pic=p=>{const L={shisha:[100,140,62],stakan:[99,137,78]}[p.rasm],t=p.yorliq||p.nom;return `<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#${p.rasm==="shisha"?"shisha2":p.rasm}" style="--c:${p.c||"#2342c4"}${p.sut?";--m:"+p.sut:""}"/>${L?`<text x="${L[0]}" y="${L[1]}" text-anchor="middle" fill="#fff" font-family="Golos Text,sans-serif" font-weight="800" font-size="${Math.min(20,L[2]/(t.length*.58)).toFixed(1)}">${t}</text>`:""}</svg>`};
-$("wl").innerHTML=MAHSULOT.map(p=>`<label>${pic(p)}<span>${p.nom}, ${p.hajm}</span><input id="w-${p.id}" data-s type="number" min="0" inputmode="numeric" placeholder="0"></label>`).join("");
-const F=[...document.querySelectorAll("[data-s]")], v=i=>$(i).value.trim();
-let cart={}, tur="Hammasi", cur=null;
-try{const s=JSON.parse(localStorage.getItem("naturelle")||"{}");for(const k in s.cart||{})if(top_(k)&&s.cart[k]>0)cart[k]=s.cart[k];F.forEach(f=>{if(s[f.id])f.value=s[f.id]})}catch(e){}
-const save=()=>{try{localStorage.setItem("naturelle",JSON.stringify({cart,...Object.fromEntries(F.map(f=>[f.id,f.value]))}))}catch(e){}};
+const AKSIYA = [];
+const $=i=>document.getElementById(i);
+const TUR=["Qatiq","Chakki va tvorog","Yogurtlar","Qaymoq va sariyog‘","Pishloq"];
+let T=[];
+const top_=id=>MAHSULOT.find(x=>x.id===id)||AKSIYA.find(x=>x.id===id&&x.turi==="toplam");
+const pic=p=>p&&p.img?`<img src="${esc(imgSrc(p.img))}" alt="${p.nom}" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#shisha2" style="--c:#2342c4"/></svg>`;
+let F=[], cart={}, tur="Hammasi", cur=null;
+const v=i=>$(i).value.trim();
+const save=()=>{try{localStorage.setItem("naturelle",JSON.stringify({cart,...Object.fromEntries(F.filter(f=>!/^w-/.test(f.id)).map(f=>[f.id,f.value]))}))}catch(e){}};
 const step=id=>`<span class="step"><button type="button" data-d="${id}" aria-label="${top_(id).nom}: bitta kamaytirish">−</button><span>${cart[id]}</span><button type="button" data-a="${id}" aria-label="${top_(id).nom}: bitta qo‘shish">+</button></span>`;
-const add=(id,t="Qo‘shish")=>cart[id]?step(id):`<button type="button" data-a="${id}" aria-label="${top_(id).nom}: savatga qo‘shish">${t}</button>`;
-const card=p=>`<article class="p"><a href="#m-${p.id}"><div class="pic">${pic(p)}</div><h3>${p.nom}</h3></a><p>${p.hajm}. ${p.izoh}</p><div class="row"><b>${som(p.narx)}</b>${add(p.id,"+")}</div></article>`;
-const rcard=r=>`<a href="#r-${r.id}"><div class="pic">${art(r.rasm)}</div><h3>${r.nom}</h3><p>${r.izoh}. ${r.vaqt}</p></a>`;
-const jami=()=>Object.entries(cart).reduce((s,[k,n])=>s+top_(k).narx*n,0);
+const add=(id,t="Qo‘shish")=>!top_(id)?"":cart[id]?step(id):`<button type="button" data-a="${id}" aria-label="${top_(id).nom}: savatga qo‘shish">${t}</button>`;
+const narxH=p=>`<b${p.eski?' class="ch"':""}>${p.eski?`<s class="es">${som(p.eski)}</s>`:""}${som(p.narx)}</b>`;
+const card=p=>`<article class="p"><a href="#m-${p.id}"><div class="pic">${pic(p)}</div><h3>${p.nom}</h3></a><p>${p.hajm?p.hajm+". ":""}${p.izoh}${p.opt?`<span class="ul">Ulgurji: ${som(p.opt)}</span>`:""}</p><div class="row">${narxH(p)}${add(p.id,"+")}</div></article>`;
+const sana=d=>{const [y,m,k]=d.split("-");return `${+k}-${["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"][m-1]}`};
+const akard=a=>{const ps=a.ichida.map(i=>MAHSULOT.find(p=>p.id===i)).filter(Boolean);return `<article><div class="trio">${ps.map(pic).join("")}</div><h3>${a.nom}</h3><p>${a.izoh||ps.map(p=>p.nom+(p.hajm?" "+p.hajm:"")).join(", ")}</p><div><span class="pr">${som(a.narx)}</span>${a.eski>a.narx?`<s>${som(a.eski)}</s>`:""}</div>${a.tugash?`<p class="muddat">${sana(a.tugash)}gacha</p>`:""}<div class="cta2">${add(a.turi==="toplam"?a.id:a.ichida[0],a.turi==="toplam"?"To‘plamni qo‘shish":"Savatga")}</div></article>`};
+const jami=()=>Object.entries(cart).reduce((s,[k,n])=>s+(top_(k)?top_(k).narx*n:0),0);
 const norm=s=>s.toLowerCase().replace(/[‘’'`ʻ]/g,"");
-const tg=t=>`https://t.me/${TELEGRAM}?text=${encodeURIComponent(t)}`, qator=a=>a.filter(x=>typeof x==="string").join("\n").trim();
-const matn=()=>qator(["Assalomu alaykum! Naturelle saytidan buyurtma:","",...Object.entries(cart).map(([k,n])=>{const p=top_(k);return `• ${p.nom}${p.hajm?" "+p.hajm:""} × ${n} = ${som(p.narx*n)}`}),"",`Jami: ${som(jami())}`,"",`Ism: ${v("ism")}`,`Telefon: ${v("tel")}`,v("manzil")?`Manzil: ${v("manzil")}`:0,v("izoh")?`Izoh: ${v("izoh")}`:0]);
 const wq=()=>MAHSULOT.filter(p=>+v("w-"+p.id)>0);
-const wmatn=()=>qator(["Assalomu alaykum! Ulgurji so‘rov:","",...wq().map(p=>`• ${p.nom} ${p.hajm} × ${+v("w-"+p.id)}`),"",`Nomi: ${v("u-nom")}`,`Turi: ${v("u-tur")}`,`Qanchada bir: ${v("u-dav")}`,`Telefon: ${v("u-tel")}`]);
-const xmatn=()=>qator([`Assalomu alaykum! ${v("x-mavzu")}:`,"",v("x-matn"),"",v("x-ism")?`Ism: ${v("x-ism")}`:0]);
-const links=()=>{$("send").href=tg(matn());$("u-send").href=tg(wmatn());$("x-send").href=tg(xmatn())};
+let YET={turi:"summa",qiymat:0}, joy=null;
+try{joy=JSON.parse(localStorage.getItem("naturelle-joy")||"null")}catch(e){}
+const yetH=m=>!m?0:YET.turi==="foiz"?Math.round(m*YET.qiymat/100/100)*100:Math.round(YET.qiymat||0);
+function joyChiz(){const j=$("joy-holat").parentNode;j.classList.toggle("bor",!!joy);$("joy-holat").textContent=joy?`Belgilandi: ${joy.lat.toFixed(5)}, ${joy.lng.toFixed(5)}`:"Joy hali belgilanmagan";$("joy-btn").lastChild.textContent=joy?"Joyni o‘zgartirish":"Xaritada belgilash"}
+let L_=null, xm=null, mk=null, tanlov=null;
+const ikon=()=>L_.divIcon({className:"pin",iconSize:[34,44],iconAnchor:[17,42],html:'<svg viewBox="0 0 34 44" width="34" height="44"><path d="M17 43S2 27 2 16a15 15 0 0 1 30 0c0 11-15 27-15 27z" fill="#d92f45" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16" r="6" fill="#fff"/></svg>'});
+function yukLeaflet(){return new Promise((ok,no)=>{if(window.L)return ok(window.L);const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";document.head.appendChild(c);const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=()=>ok(window.L);sc.onerror=no;document.head.appendChild(sc)})}
+function belgila(ll){tanlov={lat:+ll.lat,lng:+ll.lng};if(mk)mk.setLatLng(ll);else mk=L_.marker(ll,{icon:ikon()}).addTo(xm);$("x-ok").disabled=false;$("x-hint").textContent="Belgilandi. To‘g‘ri bo‘lsa, “Shu joyni tanlash”ni bosing."}
+async function xOch(){$("xdlg").showModal();tanlov=joy;$("x-ok").disabled=!joy;
+ try{L_=await yukLeaflet()}catch(e){$("x-hint").textContent="Xarita yuklanmadi. Internetni tekshiring yoki “Mening joyim”ni bosing.";return}
+ if(!xm){xm=L_.map("xmap",{zoomControl:true}).setView(joy?[joy.lat,joy.lng]:[41.4741,60.7636],joy?17:14);
+  const t=L_.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(xm);
+  let xt=0;t.on("tileerror",()=>{if(++xt===4)$("x-hint").textContent="Xarita rasmi bu yerda yuklanmayapti, lekin bosib belgilash va “Mening joyim” ishlaydi."});
+  xm.on("click",e=>belgila(e.latlng))}
+ setTimeout(()=>xm.invalidateSize(),60);
+ if(joy){belgila(joy);xm.setView([joy.lat,joy.lng],17)}}
+$("joy-btn").onclick=xOch;
+$("x-yop").onclick=()=>$("xdlg").close();
+$("x-men").onclick=()=>{if(!navigator.geolocation)return $("x-hint").textContent="Telefoningiz joyni aniqlay olmadi. Xaritani bosib belgilang.";$("x-hint").textContent="Joyingiz aniqlanmoqda…";
+ navigator.geolocation.getCurrentPosition(p=>{const ll={lat:p.coords.latitude,lng:p.coords.longitude};if(xm){xm.setView([ll.lat,ll.lng],17);belgila(ll)}else{tanlov=ll;$("x-ok").disabled=false}},()=>{$("x-hint").textContent="Joyni aniqlashga ruxsat berilmadi. Xaritani bosib belgilang."},{enableHighAccuracy:true,timeout:15000})};
+$("x-ok").onclick=()=>{if(!tanlov)return;joy=tanlov;try{localStorage.setItem("naturelle-joy",JSON.stringify(joy))}catch(e){}joyChiz();$("xdlg").close();$("err").textContent=""};
+joyChiz();
 
-$("hr").innerHTML=RETSEPT.slice(0,4).map(rcard).join("");$("rl").innerHTML=RETSEPT.map(rcard).join("");
-$("har").innerHTML=["sut","qaymoq","mozzarella"].map(i=>pic(top_(i))).join("");
+function tayyorla(){
+ T=[...TUR.filter(t=>MAHSULOT.some(p=>p.tur===t)),...new Set(MAHSULOT.map(p=>p.tur).filter(t=>!TUR.includes(t)))];
+ MAHSULOT.sort((x,y)=>T.indexOf(x.tur)-T.indexOf(y.tur));
+ $("wl").innerHTML=MAHSULOT.map(p=>`<label>${pic(p)}<span>${p.nom}${p.hajm?", "+p.hajm:""}${p.opt?`<span class="ul">${som(p.opt)}</span>`:""}</span><input id="w-${p.id}" data-s type="number" min="0" inputmode="numeric" placeholder="0"></label>`).join("");
+ F=[...document.querySelectorAll("[data-s]")];
+ try{const s=JSON.parse(localStorage.getItem("naturelle")||"{}");cart={};for(const k in s.cart||{})if(top_(k)&&s.cart[k]>0)cart[k]=s.cart[k];F.forEach(f=>{if(s[f.id])f.value=s[f.id]})}catch(e){}
+ F.forEach(f=>f.addEventListener("input",()=>{save();document.querySelectorAll(".err").forEach(x=>{x.textContent="";x.classList.remove("ok-x")})}));
+ $("har").innerHTML=["qatiq3","qaymoq","pishloq"].map(i=>MAHSULOT.find(p=>p.id===i)).filter(Boolean).map(pic).join("");
+}
 
 function draw(){
  const q=norm(v("q")), o=+$("sort").value, l=MAHSULOT.filter(p=>(tur==="Hammasi"||p.tur===tur)&&norm(p.nom+" "+p.izoh).includes(q));
  if(o)l.sort((a,b)=>o*(a.narx-b.narx));
  $("cats").innerHTML=["Hammasi",...T].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tur}">${t}</button>`).join("");
  $("list").innerHTML=l.map(card).join("")||"<p>Bunday mahsulot topilmadi.</p>";
- $("promo").innerHTML=$("ha").innerHTML=AKSIYA.map(a=>`<article><div class="trio">${a.ichida.map(i=>pic(top_(i))).join("")}</div><h3>${a.nom}</h3><p>${a.izoh}</p><div><span class="pr">${som(a.narx)}</span><s>${som(a.eski)}</s></div><div class="cta2">${add(a.id,"To‘plamni qo‘shish")}</div></article>`).join("");
- const p=cur&&cur.narx&&cur, r=cur&&cur.qadam&&cur;
- if(p){const rs=RETSEPT.filter(r=>r.kerak.includes(p.id));
-  $("pd").innerHTML=`<p class="yol"><a href="#mahsulotlar">Mahsulotlar</a> / ${p.nom}</p><div class="two"><div class="pic">${pic(p)}</div><div><h1>${p.nom}</h1><p class="lead">${p.izoh}. Hajmi: ${p.hajm}.</p><p class="big">${som(p.narx)}</p>${add(p.id,"Savatga qo‘shish")}<h2>Nimaga mos</h2><ul>${p.mos.map(m=>`<li>${m}</li>`).join("")}</ul>${rs.length?`<h2>Retseptlar</h2><div class="cta">${rs.map(r=>`<a class="btn ghost" href="#r-${r.id}">${r.nom}</a>`).join("")}</div>`:""}</div></div>`;
+ const tanla=["qatiq3","yunon","qaymoq200","tvorog","sariyog2","chelak","malina","pishloq"].map(i=>MAHSULOT.find(p=>p.id===i)).filter(Boolean);
+ $("hp").innerHTML=(tanla.length>=4?tanla:MAHSULOT.slice(0,8)).map(card).join("");
+ const bor=AKSIYA.length>0;
+ $("s-ak").hidden=$("nav-ak").hidden=!bor;
+ $("ha").innerHTML=$("promo").innerHTML=AKSIYA.map(akard).join("");
+ const p=cur;
+ if(p){
+  $("pd").innerHTML=`<p class="yol"><a href="#mahsulotlar">Mahsulotlar</a> / ${p.nom}</p><div class="two"><div><div class="pic">${pic(p)}</div>${p.extra?`<div class="gal">${[p.img,...p.extra].map(x=>`<img src="${esc(imgSrc(x))}" alt="${p.nom}" loading="lazy">`).join("")}</div>`:""}</div><div><h1>${p.nom}</h1><p class="lead">${p.izoh}.${p.hajm?" Hajmi: "+p.hajm+".":""}</p><p class="big${p.eski?" ch":""}">${p.eski?`<s class="es" style="font-size:16px">${som(p.eski)}</s>`:""}${som(p.narx)}</p>${p.opt?`<p style="margin:-6px 0 14px">Ulgurji narx: <b style="color:#1c6b4a">${som(p.opt)}</b></p>`:""}${add(p.id,"Savatga qo‘shish")}${p.mos&&p.mos.length?`<h2>Nimaga mos</h2><ul>${p.mos.map(m=>`<li>${m}</li>`).join("")}</ul>`:""}</div></div>`;
   $("rel").innerHTML=[...MAHSULOT.filter(x=>x!==p&&x.tur===p.tur),...MAHSULOT.filter(x=>x.tur!==p.tur)].slice(0,4).map(card).join("")}
- if(r)$("rd").innerHTML=`<p class="yol"><a href="#retseptlar">Retseptlar</a> / ${r.nom}</p><div class="two"><div><div class="pic">${art(r.rasm)}</div><h2>Kerakli mahsulotlar</h2>${r.kerak.map(i=>`<div class="it"><div><a href="#m-${i}"><b>${top_(i).nom}</b></a><br><span class="note">${top_(i).hajm}, ${som(top_(i).narx)}</span></div>${add(i)}</div>`).join("")}</div><div><h1>${r.nom}</h1><p class="lead">${r.izoh}. ${r.vaqt}, ${r.kishi} kishiga.</p><h2>Masalliqlar</h2><ul>${r.masalliq.map(m=>`<li>${m}</li>`).join("")}</ul><h2>Tayyorlash</h2><ol>${r.qadam.map(m=>`<li>${m}</li>`).join("")}</ol></div></div>`;
+ for(const k in cart)if(!top_(k))delete cart[k];
  const n=Object.values(cart).reduce((a,b)=>a+b,0);
- $("n").textContent=n;$("n").hidden=!n;$("open").setAttribute("aria-label",`Savat, ${n} ta mahsulot`);$("sum").textContent=som(jami());$("form").hidden=!n;
- $("items").innerHTML=Object.keys(cart).map(k=>`<div class="it"><div><b>${top_(k).nom}</b><br><span class="note">${top_(k).hajm||top_(k).izoh}, ${som(top_(k).narx*cart[k])}</span></div>${step(k)}</div>`).join("")||"<p>Savat hozircha bo‘sh.</p>";
+ $("n").textContent=n;$("n").hidden=!n;$("open").setAttribute("aria-label",`Savat, ${n} ta mahsulot`);{const m=jami(),y=yetH(m);$("sum-m").textContent=som(m);$("sum-y").textContent=y?som(y):"Bepul";$("sum").textContent=som(m+y)}$("form").hidden=!n||!$("tayyor").hidden;
+ $("items").innerHTML=Object.keys(cart).map(k=>`<div class="it"><div><b>${top_(k).nom}</b><br><span class="note">${top_(k).hajm||top_(k).izoh||""}${top_(k).hajm||top_(k).izoh?", ":""}${som(top_(k).narx*cart[k])}</span></div>${step(k)}</div>`).join("")||($("tayyor").hidden?"<p>Savat hozircha bo‘sh.</p>":"");
  document.querySelectorAll("[data-cta]").forEach(x=>x.innerHTML=add(x.dataset.cta,"Savatga"));
- links();
+ document.querySelectorAll("[data-narx]").forEach(x=>{const p=MAHSULOT.find(m=>m.id===x.dataset.narx);x.textContent=p?som(p.narx):""});
 }
 const ads=$("ads"), dots=[...$("dots").children], ot=i=>ads.scrollTo({left:ads.clientWidth*((i+3)%3),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}), hozir=()=>Math.round(ads.scrollLeft/(ads.clientWidth||1));
 dots.forEach((d,i)=>d.onclick=()=>ot(i));
@@ -268,11 +289,10 @@ ads.addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if
 function route(){
  const h=location.hash.slice(1);let w=h;cur=null;
  if(h.startsWith("m-")&&(cur=MAHSULOT.find(p=>"m-"+p.id===h)))w="mahsulot";
- else if(h.startsWith("r-")&&(cur=RETSEPT.find(r=>"r-"+r.id===h)))w="retsept";
- if(!$("v-"+w)||(/^(mahsulot|retsept)$/.test(w)&&!cur))w="bosh";
+ if(!$("v-"+w)||(w==="mahsulot"&&!cur)||(w==="aksiyalar"&&!AKSIYA.length))w="bosh";
  document.querySelectorAll(".view").forEach(m=>m.hidden=m.id!=="v-"+w);
  document.querySelectorAll("#nav a[href^='#']").forEach(a=>{const x=a.hash.slice(1);x===w||x===w+"lar"?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
- menyu(false);if($("dlg").open)$("dlg").close();draw();scrollTo(0,0);
+ menyu(false);if($("dlg").open)$("dlg").close();draw();scrollTo(0,0);document.querySelectorAll(".tr,.rel").forEach(x=>x.scrollLeft=0);
 }
 function menyu(on){$("nav").classList.toggle("on",on);$("fon").hidden=!on;document.body.style.overflow=on?"hidden":"";$("menu").setAttribute("aria-expanded",on)}
 $("fon").onclick=$("nx").onclick=()=>{menyu(false);$("menu").focus()};addEventListener("keydown",e=>{if(e.key==="Escape"&&$("nav").classList.contains("on")){menyu(false);$("menu").focus()}});
@@ -286,18 +306,23 @@ document.addEventListener("click",e=>{
  const s=x=>document.querySelector(`#${box} [${x}]`);
  (t?s(`data-t="${t}"`):(d&&s(`data-d="${d}"`))||s(`data-a="${a||d}"`))?.focus({preventScroll:true});
 });
+$("pd").addEventListener("click",e=>{const g=e.target.closest(".gal img");if(g){const m=$("pd").querySelector(".pic img");if(m)m.src=g.src}});
 $("q").addEventListener("input",draw);$("sort").addEventListener("change",draw);
-F.forEach(f=>f.addEventListener("input",()=>{save();document.querySelectorAll(".err").forEach(x=>x.textContent="");links()}));
-$("open").onclick=()=>$("dlg").showModal();$("close").onclick=()=>$("dlg").close();
+$("open").onclick=()=>{$("tayyor").hidden=true;draw();$("dlg").showModal()};$("close").onclick=()=>$("dlg").close();
+$("tayyor-ok").onclick=()=>{$("dlg").close();$("tayyor").hidden=true;draw()};
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
-const xato=(err,l)=>{const m=l.find(x=>x[0]);if(m){$(err).textContent=m[1];$(m[2]).focus()}return !!m}, telx=i=>$(i).value.replace(/\D/g,"").length<9;
-const x1=()=>xato("err",[[!v("ism"),"Ismingizni yozing.","ism"],[telx("tel"),"Telefon raqamingizni to‘liq yozing.","tel"]]);
-$("send").addEventListener("click",e=>{if(x1())e.preventDefault()});
-$("u-send").addEventListener("click",e=>{if(xato("u-err",[[!wq().length,"Kamida bitta mahsulot sonini yozing.","w-sut"],[telx("u-tel"),"Telefon raqamingizni to‘liq yozing.","u-tel"]]))e.preventDefault()});
-$("x-send").addEventListener("click",e=>{if(xato("x-err",[[!v("x-matn"),"Xabar matnini yozing.","x-matn"]]))e.preventDefault()});
-$("copy").addEventListener("click",async()=>{if(x1())return;try{await navigator.clipboard.writeText(matn());$("copy").textContent="Nusxa olindi"}catch(e){$("err").textContent="Nusxa olinmadi, “Buyurtma berish”ni bosing."}setTimeout(()=>$("copy").textContent="Nusxa olish",2500)});
+const xato=(err,l)=>{const m=l.find(x=>x[0]);if(m){$(err).textContent=m[1];$(err).classList.remove("ok-x");$(m[2]).focus()}return !!m}, telx=i=>$(i).value.replace(/\D/g,"").length<9;
+const yubor=async(btn,err,a,data,ok)=>{btn.disabled=true;const t=btn.textContent;btn.textContent="Yuborilmoqda…";const r=await API.call(a,data);btn.disabled=false;btn.textContent=t;if(!r.ok){$(err).classList.remove("ok-x");$(err).textContent=(r.xato||"Xatolik")+". Iltimos, +998 88 453 88 88 raqamiga qo‘ng‘iroq qiling.";return}ok(r)};
+$("send").onclick=()=>{if(xato("err",[[!v("ism"),"Ismingizni yozing.","ism"],[telx("tel"),"Telefon raqamingizni to‘liq yozing.","tel"],[!joy,"Yetkazish manzilini xaritada belgilang.","joy-btn"]]))return;
+ yubor($("send"),"err","buyurtma",{turi:"chakana",items:cart,ism:v("ism"),tel:v("tel"),lat:joy.lat,lng:joy.lng,izoh:v("izoh")},r=>{cart={};$("izoh").value="";save();$("tayyor-no").textContent=`Buyurtma raqami: ${r.no}`;$("tayyor").hidden=false;draw()})};
+$("u-send").onclick=()=>{if(xato("u-err",[[!wq().length,"Kamida bitta mahsulot sonini yozing.",(MAHSULOT[0]?"w-"+MAHSULOT[0].id:"u-tel")],[telx("u-tel"),"Telefon raqamingizni to‘liq yozing.","u-tel"]]))return;
+ yubor($("u-send"),"u-err","buyurtma",{turi:"ulgurji",items:Object.fromEntries(wq().map(p=>[p.id,+v("w-"+p.id)])),korxona:v("u-nom"),izoh:"Turi: "+v("u-tur"),davr:v("u-dav"),tel:v("u-tel"),ism:v("u-nom")},r=>{wq().forEach(p=>$("w-"+p.id).value="");save();$("u-err").classList.add("ok-x");$("u-err").textContent=`So‘rov qabul qilindi (raqami ${r.no}). Narx va yetkazish bo‘yicha siz bilan bog‘lanamiz.`})};
+$("x-send").onclick=()=>{if(xato("x-err",[[!v("x-matn"),"Xabar matnini yozing.","x-matn"]]))return;
+ yubor($("x-send"),"x-err","xabar",{ism:v("x-ism"),mavzu:v("x-mavzu"),matn:v("x-matn")},()=>{$("x-matn").value="";save();$("x-err").classList.add("ok-x");$("x-err").textContent="Xabaringiz yuborildi. Rahmat!"})};
 addEventListener("hashchange",route);
-route();
+const tozala=o=>{for(const k of ["nom","hajm","izoh","tur"])if(typeof o[k]==="string")o[k]=esc(o[k]);if(Array.isArray(o.mos))o.mos=o.mos.map(esc);return o};
+tayyorla();route();
+API.call("katalog").then(r=>{if(!r.ok||!Array.isArray(r.mahsulotlar))return;MAHSULOT.splice(0,MAHSULOT.length,...r.mahsulotlar.map(tozala));AKSIYA.splice(0,AKSIYA.length,...(r.aksiyalar||[]).map(tozala));if(r.yetkazish)YET=r.yetkazish;tayyorla();route()});
 }
 </script>
 </body>
