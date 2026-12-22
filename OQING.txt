@@ -45,26 +45,13 @@ Sayt to'liq tayyor. Faqat hosting va domen kerak.
 2) Rahbar paroli va yetkazib beruvchi parolini o'rnating
    (kamida 6 belgi, har xil). Buni rahbarning o'zi qilgani yaxshi.
 3) Sozlamalar bo'limida:
-   - Aloqa ma'lumotlari: telefon, ish vaqti, manzil
    - Yetkazib berish narxi: aniq summa yoki foiz
-   - Telegram xabarnoma (pastga qarang)
 4) Mahsulotlar bo'limida narxlarni tekshiring.
 5) Yetkazib beruvchiga domeningiz/yetkazish.html havolasini va uning
    parolini bering.
 
 ==================================================
-5. TELEGRAM XABARNOMA
-==================================================
-1) Telegram'da @BotFather ni oching, /newbot yozing, botga nom bering.
-2) U bergan tokenni admin panel > Sozlamalar > Telegram ga qo'ying.
-3) Rahbar va yetkazib beruvchi botni topib /start bosadi.
-4) "Chatlarni aniqlash" ni bosing, kim kimligini tanlang, "Saqlash".
-5) "Sinov xabari yuborish" bilan tekshiring.
-Agar "Telegram bilan bog'lanib bo'lmadi" desa, hosting tashqi ulanishni
-bloklayapti. Unda arzon pullik hostingga o'tish kerak (masalan ahost.uz).
-
-==================================================
-6. ZAXIRA VA XAVFSIZLIK
+5. ZAXIRA VA XAVFSIZLIK
 ==================================================
 - Hamma ma'lumot data/db.json faylida. Haftada bir marta
   admin panel > Sozlamalar > "Zaxira nusxa" ni bosib, faylni saqlang.

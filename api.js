@@ -49,15 +49,13 @@ window.API = (() => {
     return [Object.values(m), ak];
   }
   const X = (xato, kod) => ({ ok: false, xato, kod });
-  const SOZ = db => ({ tel: "+998 88 453 88 88", ish_vaqti: "Har kuni 8:00–18:00", manzil: "Xorazm viloyati, Xonqa", ...(db.sozlama || {}) });
-  const aloqa = db => { const x = SOZ(db); return { tel: x.tel, ish_vaqti: x.ish_vaqti, manzil: x.manzil } };
   const yet = db => ({ turi: db.sozlama?.yetkazish_turi === "foiz" ? "foiz" : "summa", qiymat: +(db.sozlama?.yetkazish_qiymat || 0) });
   const yetHaqi = (y, m) => !m ? 0 : y.turi === "foiz" ? Math.round(m * y.qiymat / 100 / 100) * 100 : Math.round(y.qiymat);
   function local(a, d) {
     const s = holat(), db = s.db, rol = s.rol, kerak = (...r) => r.includes(rol);
     const fin = (j = {}) => { yoz(s); return { ok: true, ...j } };
     switch (a) {
-      case "katalog": { const [m, ak] = amaldagi(db); return { ok: true, mahsulotlar: m, aksiyalar: ak, yetkazish: yet(db), aloqa: aloqa(db) } }
+      case "katalog": { const [m, ak] = amaldagi(db); return { ok: true, mahsulotlar: m, aksiyalar: ak, yetkazish: yet(db) } }
       case "buyurtma": {
         const turi = d.turi === "ulgurji" ? "ulgurji" : "chakana";
         if (String(d.tel || "").replace(/\D/g, "").length < 9) return X("Telefon raqamini to‘liq yozing");
@@ -90,13 +88,10 @@ window.API = (() => {
       case "chiqish": return fin();
       case "kuryer": if (!kerak("kuryer", "admin")) return X("Avval tizimga kiring", 401);
         return { ok: true, buyurtmalar: db.buyurtmalar.filter(b => b.holat !== "bekor").slice().reverse().map(b => ({ id: b.id, no: b.no, vaqt: b.vaqt, turi: b.turi, ism: b.ism, tel: b.tel, manzil: b.manzil, izoh: b.izoh, korxona: b.korxona, holat: b.holat, lat: b.lat, lng: b.lng, items: b.items.map(i => ({ nom: i.nom, hajm: i.hajm, son: i.son })) })) };
-      case "admin": if (!kerak("admin")) return X("Avval tizimga kiring", 401); return { ok: true, ...JSON.parse(JSON.stringify(db)), yetkazish: yet(db), sozlama: SOZ(db) };
+      case "admin": if (!kerak("admin")) return X("Avval tizimga kiring", 401); return { ok: true, ...JSON.parse(JSON.stringify(db)), yetkazish: yet(db) };
       case "sozlama": { if (!kerak("admin")) return X("Avval tizimga kiring", 401); const y = {};
         if ("yetkazish_turi" in d) { y.yetkazish_turi = d.yetkazish_turi === "foiz" ? "foiz" : "summa"; y.yetkazish_qiymat = Math.max(0, +d.yetkazish_qiymat || 0); if (y.yetkazish_turi === "foiz" && y.yetkazish_qiymat > 100) return X("Foiz 100 dan oshmasin") }
-        for (const k of ["tel", "ish_vaqti", "manzil"]) if (k in d) { y[k] = String(d[k] || "").trim(); if (!y[k]) return X("Bo‘sh qoldirib bo‘lmaydi") }
-        for (const k of ["tg_token", "tg_rahbar", "tg_kuryer"]) if (k in d) y[k] = String(d[k] || "").trim();
         db.sozlama = { ...(db.sozlama || {}), ...y }; return fin() }
-      case "tg_chatlar": case "tg_sinov": return X("Namuna rejimida Telegram ishlamaydi. Hostingga yuklangach sinab ko‘ring");
       case "buyurtma_holat": {
         if (!kerak("admin", "kuryer")) return X("Avval tizimga kiring", 401);
         const ok = rol === "admin" ? ["yangi", "qabul", "yolda", "yetkazildi", "bekor"] : ["qabul", "yolda", "yetkazildi"];
