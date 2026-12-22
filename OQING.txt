@@ -1,26 +1,73 @@
-NATURELLE SAYTI: O'RNATISH
+NATURELLE SAYTI: ISHGA TUSHIRISH YO'RIQNOMASI
 
-1. InfinityFree > File Manager > htdocs papkasini oching.
-   htdocs ichida tayyor index2.html yoki index.php bo'lsa, o'chiring.
-2. Zip ichidagi HAMMA narsani htdocs ichiga yuklang:
-     index.html      - mijozlar uchun sayt
-     admin.html      - rahbar paneli
-     yetkazish.html  - yetkazib beruvchi oynasi
-     api.php, api.js, seed.json - server qismi
-     img/            - mahsulot rasmlari
-     data/           - ma'lumotlar shu yerda saqlanadi (bo'sh holda yuklang)
-3. Brauzerda  sizning-domen/admin.html  ni oching.
-   Birinchi kirishda ikkita parol so'raladi:
-     - rahbar paroli (admin panel uchun)
-     - yetkazib beruvchi paroli (yetkazish.html uchun)
-   Parollarni rahbarning o'zi o'rnatgani ma'qul.
-4. Yetkazib beruvchiga  sizning-domen/yetkazish.html  havolasini va
-   uning parolini bering. U yerda pul va narxlar ko'rinmaydi.
+Sayt to'liq tayyor. Faqat hosting va domen kerak.
 
-MUHIM
-- data/ papkasini o'chirmang: buyurtmalar, narxlar, aksiyalar, kirim-chiqim
-  shu yerdagi db.json faylida. Haftada bir marta File Manager orqali
-  data/db.json ni yuklab olib, zaxira saqlab qo'ying.
-- Parol esdan chiqsa: data/config.json ni o'chiring, keyin admin.html
-  yana yangi parol so'raydi. Buyurtmalar o'chmaydi.
-- Yangi mahsulot rasmi admin paneldan yuklanadi, img/ papkasiga tushadi.
+==================================================
+1. HOSTING (bepul: InfinityFree)
+==================================================
+1) infinityfree.com da ro'yxatdan o'ting.
+2) "Create Account" ni bosing. Bepul subdomen tanlang (masalan
+   naturelle.rf.gd) yoki o'zingiz sotib olgan domenni yozing.
+3) Akkaunt ochilgach "File Manager" ni oching va htdocs papkasiga kiring.
+   U yerdagi tayyor index2.html (yoki index.php) faylini o'chiring.
+4) Shu zip ichidagi HAMMA narsani htdocs ichiga yuklang:
+     index.html, admin.html, yetkazish.html
+     api.php, api.js, seed.json
+     img/ papkasi (rasmlar)
+     data/ papkasi (ichida .htaccess va index.html)
+     .htaccess, robots.txt, favicon.svg, ikonkalar, manifest.webmanifest
+   Diqqat: .htaccess nuqta bilan boshlanadi. File Manager uni ko'rsatmasa
+   ham yuklang.
+
+==================================================
+2. DOMEN (.uz yoki boshqa)
+==================================================
+- .uz domenni cctld.uz ro'yxatidagi registratorlardan olasiz
+  (masalan: ahost.uz, webspace.uz, billur.com).
+- Domen sozlamalarida NS (nameserver) larni InfinityFree bergan
+  qiymatlarga o'zgartiring: ns1.byet.org ... ns5.byet.org
+  (aniq qiymatni InfinityFree panelida ko'ring).
+- Domen 1-24 soatda ishlay boshlaydi.
+
+==================================================
+3. SSL (https) - xarita va "Mening joyim" uchun shart
+==================================================
+- Bepul subdomen (.rf.gd, .free.nf va h.k.) da SSL o'zi bor.
+- O'z domeningiz bo'lsa: InfinityFree panelida "Free SSL Certificates"
+  bo'limidan sertifikat oling va o'rnating.
+- SSL ishlagach, .htaccess faylidagi 3 ta "# Rewrite..." qatoridan #
+  belgisini olib tashlang. Shunda sayt doim https bilan ochiladi.
+
+==================================================
+4. BIRINCHI KIRISH
+==================================================
+1) domeningiz/admin.html ni oching.
+2) Rahbar paroli va yetkazib beruvchi parolini o'rnating
+   (kamida 6 belgi, har xil). Buni rahbarning o'zi qilgani yaxshi.
+3) Sozlamalar bo'limida:
+   - Aloqa ma'lumotlari: telefon, ish vaqti, manzil
+   - Yetkazib berish narxi: aniq summa yoki foiz
+   - Telegram xabarnoma (pastga qarang)
+4) Mahsulotlar bo'limida narxlarni tekshiring.
+5) Yetkazib beruvchiga domeningiz/yetkazish.html havolasini va uning
+   parolini bering.
+
+==================================================
+5. TELEGRAM XABARNOMA
+==================================================
+1) Telegram'da @BotFather ni oching, /newbot yozing, botga nom bering.
+2) U bergan tokenni admin panel > Sozlamalar > Telegram ga qo'ying.
+3) Rahbar va yetkazib beruvchi botni topib /start bosadi.
+4) "Chatlarni aniqlash" ni bosing, kim kimligini tanlang, "Saqlash".
+5) "Sinov xabari yuborish" bilan tekshiring.
+Agar "Telegram bilan bog'lanib bo'lmadi" desa, hosting tashqi ulanishni
+bloklayapti. Unda arzon pullik hostingga o'tish kerak (masalan ahost.uz).
+
+==================================================
+6. ZAXIRA VA XAVFSIZLIK
+==================================================
+- Hamma ma'lumot data/db.json faylida. Haftada bir marta
+  admin panel > Sozlamalar > "Zaxira nusxa" ni bosib, faylni saqlang.
+- Parol esdan chiqsa: File Manager'da data/config.json ni o'chiring.
+  admin.html yana yangi parol so'raydi. Buyurtmalar o'chmaydi.
+- 8 marta noto'g'ri parol kiritilsa, kirish 15 daqiqaga bloklanadi.

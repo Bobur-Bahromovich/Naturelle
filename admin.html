@@ -25,6 +25,8 @@ label{display:block;font-weight:600;font-size:14px;margin-top:12px}label>input,l
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#16256b">
+<style>.nodlg dialog{display:none}.nodlg dialog[open]{display:block;position:fixed;inset:0;z-index:60;margin:0;width:100%;max-width:none;height:100%;max-height:none;overflow:auto;background:#fff}</style>
 </head>
 <body>
 
@@ -110,6 +112,7 @@ main{padding:22px 0 100px}main>section>h1,main>section>.row.sp{margin-bottom:12p
 dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);color:var(--ink)}dialog::backdrop{background:#0b1230aa}dialog form{padding:20px}
 .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.prev{display:flex;gap:12px;align-items:center;margin-top:6px}.prev img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--tile)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.qd{margin:0 0 6px;padding-left:20px;font-size:14px}.qd li{margin:4px 0}.tgc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.tgc span{margin-right:auto}
 </style>
 <section id="t-mahsulotlar" hidden>
 <div class="row sp"><h1>Mahsulotlar</h1><button type="button" id="m-yangi">+ Yangi mahsulot</button></div>
@@ -161,6 +164,20 @@ dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));
 <label><span id="y-lb">Summa, so‘m</span><input id="y-q" type="number" min="0" step="any" inputmode="decimal"></label>
 <p class="note" id="y-misol" style="margin-top:6px"></p>
 <p class="err" id="y-er" role="alert"></p><button>Saqlash</button></form>
+<form class="card" id="al-form"><h2>Aloqa ma’lumotlari</h2><p class="note" style="margin:6px 0 4px">Saytdagi telefon, ish vaqti va manzil shu yerdan olinadi.</p>
+<label>Telefon<input id="al-tel" type="tel" placeholder="+998 88 453 88 88"></label>
+<label>Ish vaqti<input id="al-vaqt" placeholder="Har kuni 8:00–18:00"></label>
+<label>Manzil<input id="al-man" placeholder="Xorazm viloyati, Xonqa"></label>
+<p class="err" id="al-er" role="alert"></p><button>Saqlash</button></form>
+<form class="card" id="tg-form" style="grid-column:1/-1"><h2>Telegram xabarnoma</h2><p class="note" style="margin:6px 0 10px">Yangi buyurtma kelganda rahbarga (narxi bilan) va yetkazib beruvchiga (narxsiz) Telegram orqali xabar boradi.</p>
+<ol class="qd"><li>Telegram’da <b>@BotFather</b> ni oching, <b>/newbot</b> yozing va botga nom bering. U bergan tokenni pastga qo‘ying.</li><li>Rahbar va yetkazib beruvchi o‘sha botni topib, <b>/start</b> ni bosadi.</li><li>“Chatlarni aniqlash”ni bosing va kim kimligini tanlang.</li></ol>
+<label>Bot tokeni<input id="tg-t" autocomplete="off" placeholder="123456789:AA..."></label>
+<div class="row" style="margin-top:10px"><button type="button" class="gh sm" id="tg-ch">Chatlarni aniqlash</button></div>
+<div id="tg-list"></div>
+<div class="two"><label>Rahbar chat ID<input id="tg-r" inputmode="numeric" placeholder="Bir nechta bo‘lsa vergul bilan"></label><label>Yetkazib beruvchi chat ID<input id="tg-k" inputmode="numeric"></label></div>
+<p class="err" id="tg-er" role="alert"></p><div class="row"><button>Saqlash</button><button type="button" class="gh" id="tg-s">Sinov xabari yuborish</button></div></form>
+<div class="card"><h2>Zaxira va hisobot fayllari</h2><p class="note" style="margin:6px 0 12px">Haftada bir marta zaxira nusxani yuklab olib, xavfsiz joyda saqlang.</p>
+<div class="row"><button type="button" class="gh" id="z-json">Zaxira nusxa (JSON)</button><button type="button" class="gh" id="z-csv">Buyurtmalar (Excel, CSV)</button></div></div>
 <form class="card" id="p-form"><h2>Parolni almashtirish</h2>
 <label>Kimning paroli<select id="p-kim"><option value="admin">Rahbar (shu panel)</option><option value="kuryer">Yetkazib beruvchi</option></select></label>
 <label>Yangi parol<input id="p-p" type="password" autocomplete="new-password" minlength="6"></label>
@@ -199,7 +216,8 @@ dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));
 </form></dialog>
 <div id="toast" hidden role="status"></div>
 
-<script src="api.js?v=3"></script>
+<script src="api.js?v=4"></script>
+<script>if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){document.documentElement.classList.add("nodlg");document.querySelectorAll("dialog").forEach(d=>{d.showModal=d.show=function(){d.setAttribute("open","");d.open=true};d.close=function(){d.removeAttribute("open");d.open=false}})}</script>
 <script>
 {
 const $=i=>document.getElementById(i), Q=(s,el=document)=>[...el.querySelectorAll(s)];
@@ -371,7 +389,20 @@ function yMisol(){const t=document.querySelector("input[name=yt]:checked").value
 $("y-form").addEventListener("input",yMisol);$("y-form").addEventListener("change",yMisol);
 $("y-form").onsubmit=async e=>{e.preventDefault();const r=await API.call("sozlama",{yetkazish_turi:document.querySelector("input[name=yt]:checked").value,yetkazish_qiymat:+$("y-q").value||0});if(!r.ok)return $("y-er").textContent=r.xato;$("y-er").textContent="";toast("Yetkazib berish narxi saqlandi");yukla()};
 let ySozlandi=false;
-function sozlamalar(){if(!ySozlandi&&D.yetkazish){document.querySelector(`input[name=yt][value=${D.yetkazish.turi}]`).checked=true;$("y-q").value=D.yetkazish.qiymat||0;ySozlandi=true}yMisol();const u=p=>new URL(p,location.href).href;$("l-sayt").textContent=u("index.html");$("l-kur").textContent=u("yetkazish.html")}
+$("al-form").onsubmit=async e=>{e.preventDefault();const r=await API.call("sozlama",{tel:$("al-tel").value,ish_vaqti:$("al-vaqt").value,manzil:$("al-man").value});if(!r.ok)return $("al-er").textContent=r.xato;$("al-er").textContent="";toast("Aloqa ma’lumotlari saqlandi");yukla()};
+$("tg-form").onsubmit=async e=>{e.preventDefault();const r=await API.call("sozlama",{tg_token:$("tg-t").value,tg_rahbar:$("tg-r").value,tg_kuryer:$("tg-k").value});if(!r.ok)return $("tg-er").textContent=r.xato;$("tg-er").textContent="";toast("Telegram sozlamalari saqlandi");yukla()};
+$("tg-ch").onclick=async()=>{$("tg-er").textContent="";$("tg-list").innerHTML='<p class="note" style="margin-top:8px">Qidirilmoqda…</p>';const r=await API.call("tg_chatlar",{tg_token:$("tg-t").value});
+ if(!r.ok){$("tg-list").innerHTML="";return $("tg-er").textContent=r.xato}
+ $("tg-list").innerHTML=r.chatlar.length?r.chatlar.map(c=>`<div class="tgc"><span><b>${esc(c.nom||"Nomsiz")}</b>${c.user?" @"+esc(c.user):""} · ${esc(c.id)}</span><button type="button" class="sm gh" data-tgr="${esc(c.id)}">Rahbar</button><button type="button" class="sm gh" data-tgk="${esc(c.id)}">Yetkazib beruvchi</button></div>`).join(""):'<p class="note" style="margin-top:8px">Hech kim topilmadi. Botga /start yozilganini tekshirib, qayta bosing.</p>'};
+const qosh=(i,v)=>{const l=$(i).value.split(/[\s,]+/).filter(Boolean);if(!l.includes(v))l.push(v);$(i).value=l.join(", ")};
+$("tg-list").onclick=e=>{const b=e.target;if(b.dataset.tgr)qosh("tg-r",b.dataset.tgr);if(b.dataset.tgk)qosh("tg-k",b.dataset.tgk);if(b.dataset.tgr||b.dataset.tgk)toast("Qo‘shildi. “Saqlash”ni bosing")};
+$("tg-s").onclick=async()=>{const r=await API.call("tg_sinov",{});if(!r.ok)return $("tg-er").textContent=r.xato;$("tg-er").textContent="";toast(`Sinov xabari yuborildi (${r.soni} ta)`)};
+const yuklab=(nom,matn,tur)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([matn],{type:tur}));a.download=nom;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+$("z-json").onclick=()=>yuklab(`naturelle-zaxira-${kun()}.json`,JSON.stringify(D,null,1),"application/json");
+$("z-csv").onclick=()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`,H=["Raqam","Sana","Turi","Holat","Mijoz","Telefon","Mahsulotlar","Mahsulotlar summasi","Yetkazib berish","Jami","Xarita"];
+ const rows=D.buyurtmalar.map(b=>[b.no,new Date(b.vaqt).toLocaleString("ru-RU"),b.turi==="ulgurji"?"Ulgurji":"Chakana",HOLAT[b.holat],b.ism||b.korxona,b.tel,b.items.map(i=>`${i.nom}${i.hajm?" "+i.hajm:""} x${i.son}`).join("; "),b.mahsulot_summa??b.jami,b.yetkazish||0,b.jami,b.lat?`https://yandex.uz/maps/?pt=${b.lng},${b.lat}&z=17`:""]);
+ yuklab(`naturelle-buyurtmalar-${kun()}.csv`,"\ufeff"+[H,...rows].map(r=>r.map(q).join(";")).join("\r\n"),"text/csv;charset=utf-8")};
+function sozlamalar(){if(!ySozlandi&&D.sozlama){const z=D.sozlama;$("al-tel").value=z.tel||"";$("al-vaqt").value=z.ish_vaqti||"";$("al-man").value=z.manzil||"";$("tg-t").value=z.tg_token||"";$("tg-r").value=z.tg_rahbar||"";$("tg-k").value=z.tg_kuryer||""}if(!ySozlandi&&D.yetkazish){document.querySelector(`input[name=yt][value=${D.yetkazish.turi}]`).checked=true;$("y-q").value=D.yetkazish.qiymat||0;ySozlandi=true}yMisol();const u=p=>new URL(p,location.href).href;$("l-sayt").textContent=u("index.html");$("l-kur").textContent=u("yetkazish.html")}
 $("l-copy").onclick=async()=>{try{await navigator.clipboard.writeText($("l-kur").textContent);toast("Nusxa olindi")}catch(e){toast("Nusxa olinmadi, havolani qo‘lda ko‘chiring")}};
 $("p-form").onsubmit=async e=>{e.preventDefault();const r=await API.call("parol",{kim:$("p-kim").value,parol:$("p-p").value});if(!r.ok)return $("p-er").textContent=r.xato;$("p-p").value="";$("p-er").textContent="";toast("Parol almashtirildi")};
 

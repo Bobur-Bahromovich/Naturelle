@@ -13,4 +13,4 @@ Xonqadagi Naturelle sut mahsulotlari korxonasi uchun sayt.
 ma’lumotlar faqat o‘sha brauzerda saqlanadi.
 
 **Haqiqiy ishlatish uchun** fayllarni PHP qo‘llaydigan hostingga (masalan, InfinityFree)
-yuklang. O‘rnatish tartibi `OQING.txt` faylida.
+yuklang. Hosting, domen, SSL va Telegram bo‘yicha to‘liq tartib `OQING.txt` faylida.

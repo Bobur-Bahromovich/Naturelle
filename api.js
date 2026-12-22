@@ -2,7 +2,7 @@
 // shu brauzerning o'zida ishlaydigan namuna rejimiga o'tadi.
 window.API = (() => {
   const SEED = [{"id":"yunon","nom":"Yunon yogurti","hajm":"200 g","narx":7000,"opt":6000,"tur":"Yogurtlar","izoh":"Uzumli, shakarsiz, oqsilga boy","img":"yunon","mos":["Yengil va to‘yimli nonushta","Meva va yong‘oq bilan","Sport mashg‘ulotidan keyin"],"bor":true},{"id":"malina","nom":"Malinali yogurt","hajm":"200 g","narx":7000,"opt":6000,"tur":"Yogurtlar","izoh":"Malina bo‘lakchalari bilan","img":"malina","mos":["Nonushta va tushlikka","Bolalar uchun shirinlik","Musli va yorma bilan"],"bor":true},{"id":"ichyog","nom":"Ichimlik yogurti","hajm":"","narx":10000,"opt":9000,"tur":"Yogurtlar","izoh":"Shaftoli, qulupnay va banan ta’mlari","img":"ichyog","extra":["ichyog-2","ichyog-3"],"mos":["Yo‘lda va ishda ichishga","Bolalar tushligiga","Sovutib ichiladi"],"bor":true},{"id":"yog250","nom":"Ichimlik yogurti","hajm":"250 g","narx":6000,"opt":5000,"tur":"Yogurtlar","izoh":"Shaftoli va banan ta’mlari","img":"yog250","extra":["yog250-2"],"mos":["Maktab sumkasiga","Kichik tamaddi uchun","Sovutib ichiladi"],"bor":true},{"id":"yog1l","nom":"Ichimlik yogurti","hajm":"1 litr","narx":17000,"opt":16000,"tur":"Yogurtlar","izoh":"Banan va shaftoli ta’mlari","img":"yog1l","extra":["yog1l-2"],"mos":["Butun oila uchun","Nonushta va tamaddiga","Sovutib ichiladi"],"bor":true},{"id":"qatiq1","nom":"Yog‘siz qatiq","hajm":"1 litr","narx":7000,"opt":5500,"tur":"Qatiq","izoh":"1% yog‘li, yengil","img":"qatiq1","mos":["Ichishga va ayron qilishga","Sho‘rva va mantiga","Sarimsoqli sousga"],"bor":true},{"id":"qatiq3","nom":"Yog‘li qatiq","hajm":"1000 g","narx":9000,"opt":8000,"tur":"Qatiq","izoh":"3,2% yog‘li, quyuq","img":"qatiq3","mos":["Shivit oshi va manti ustiga","Mastava va mosh xo‘rdaga","Tuxum barakka"],"bor":true},{"id":"chelak","nom":"Chelakdagi qatiq","hajm":"1000 g","narx":11000,"opt":10000,"tur":"Qatiq","izoh":"3,2% yog‘li, qopqoqli chelakda","img":"chelak","mos":["Oilaviy dasturxonga","Oshxona va kafelar uchun","Chalop va ayron uchun"],"bor":true},{"id":"chakki","nom":"Chakki","hajm":"","narx":14000,"opt":14000,"tur":"Chakki va tvorog","izoh":"Quyuq, suzilgan qatiq","img":"chakki","mos":["Chalop","Ko‘kat va sarimsoqli gazak","Issiq non bilan"],"bor":true},{"id":"tvorog","nom":"Tvorog","hajm":"1 kg","narx":33000,"opt":32000,"tur":"Chakki va tvorog","izoh":"Donador, yangi tvorog","img":"tvorog","mos":["Sirniki va zapekanka","Chuchvara va blin ichiga","Meva va asal bilan nonushta"],"bor":true},{"id":"qaymoq200","nom":"Qaymoq","hajm":"200 g","narx":13000,"opt":12000,"tur":"Qaymoq va sariyog‘","izoh":"45% yog‘li","img":"qaymoq200","mos":["Nonushtaga issiq non bilan","Choy yoniga","Bir oilaga bir kunlik"],"bor":true},{"id":"qaymoq","nom":"Qaymoq","hajm":"410 g","narx":25000,"opt":24000,"tur":"Qaymoq va sariyog‘","izoh":"45% yog‘li","img":"qaymoq","mos":["Issiq non va asal bilan","Choy yoniga","Shirin pishiriqlarga"],"bor":true},{"id":"sariyog2","nom":"Sariyog‘","hajm":"200 g","narx":20000,"opt":19000,"tur":"Qaymoq va sariyog‘","izoh":"Smetanali, 82,5% yog‘li","img":"sariyog2","mos":["Non va tost","Bo‘tqa ustiga","Pishiriqlarga"],"bor":true},{"id":"sariyog4","nom":"Sariyog‘","hajm":"400 g","narx":40000,"opt":38000,"tur":"Qaymoq va sariyog‘","izoh":"Smetanali, 82,5% yog‘li","img":"sariyog4","mos":["Palov va qovurmaga","Qatlama va patir xamiriga","Oilaviy dasturxonga"],"bor":true},{"id":"pishloq","nom":"Golland pishlog‘i","hajm":"","narx":75000,"tur":"Pishloq","izoh":"Qattiq pishloq, 45% yog‘li","img":"pishloq","mos":["Buterbrod va tost","Issiq taom va makaron ustiga","Mehmon dasturxoniga"],"bor":true}];
-  const namunaMumkin = location.protocol === "file:" || /\.github\.io$/.test(location.hostname); // GitHub Pages’da PHP yo‘q, shuning uchun u yerda namuna rejimi
+  const namunaMumkin = location.protocol === "file:" || /\.github\.io$/.test(location.hostname);
   let demo = null;
   async function call(a, data) {
     if (demo === null) {
@@ -49,13 +49,15 @@ window.API = (() => {
     return [Object.values(m), ak];
   }
   const X = (xato, kod) => ({ ok: false, xato, kod });
+  const SOZ = db => ({ tel: "+998 88 453 88 88", ish_vaqti: "Har kuni 8:00–18:00", manzil: "Xorazm viloyati, Xonqa", ...(db.sozlama || {}) });
+  const aloqa = db => { const x = SOZ(db); return { tel: x.tel, ish_vaqti: x.ish_vaqti, manzil: x.manzil } };
   const yet = db => ({ turi: db.sozlama?.yetkazish_turi === "foiz" ? "foiz" : "summa", qiymat: +(db.sozlama?.yetkazish_qiymat || 0) });
   const yetHaqi = (y, m) => !m ? 0 : y.turi === "foiz" ? Math.round(m * y.qiymat / 100 / 100) * 100 : Math.round(y.qiymat);
   function local(a, d) {
     const s = holat(), db = s.db, rol = s.rol, kerak = (...r) => r.includes(rol);
     const fin = (j = {}) => { yoz(s); return { ok: true, ...j } };
     switch (a) {
-      case "katalog": { const [m, ak] = amaldagi(db); return { ok: true, mahsulotlar: m, aksiyalar: ak, yetkazish: yet(db) } }
+      case "katalog": { const [m, ak] = amaldagi(db); return { ok: true, mahsulotlar: m, aksiyalar: ak, yetkazish: yet(db), aloqa: aloqa(db) } }
       case "buyurtma": {
         const turi = d.turi === "ulgurji" ? "ulgurji" : "chakana";
         if (String(d.tel || "").replace(/\D/g, "").length < 9) return X("Telefon raqamini to‘liq yozing");
@@ -88,9 +90,13 @@ window.API = (() => {
       case "chiqish": return fin();
       case "kuryer": if (!kerak("kuryer", "admin")) return X("Avval tizimga kiring", 401);
         return { ok: true, buyurtmalar: db.buyurtmalar.filter(b => b.holat !== "bekor").slice().reverse().map(b => ({ id: b.id, no: b.no, vaqt: b.vaqt, turi: b.turi, ism: b.ism, tel: b.tel, manzil: b.manzil, izoh: b.izoh, korxona: b.korxona, holat: b.holat, lat: b.lat, lng: b.lng, items: b.items.map(i => ({ nom: i.nom, hajm: i.hajm, son: i.son })) })) };
-      case "admin": if (!kerak("admin")) return X("Avval tizimga kiring", 401); return { ok: true, ...JSON.parse(JSON.stringify(db)), yetkazish: yet(db) };
-      case "sozlama": { if (!kerak("admin")) return X("Avval tizimga kiring", 401); const t = d.yetkazish_turi === "foiz" ? "foiz" : "summa", q = Math.max(0, +d.yetkazish_qiymat || 0);
-        if (t === "foiz" && q > 100) return X("Foiz 100 dan oshmasin"); db.sozlama = { yetkazish_turi: t, yetkazish_qiymat: q }; return fin() }
+      case "admin": if (!kerak("admin")) return X("Avval tizimga kiring", 401); return { ok: true, ...JSON.parse(JSON.stringify(db)), yetkazish: yet(db), sozlama: SOZ(db) };
+      case "sozlama": { if (!kerak("admin")) return X("Avval tizimga kiring", 401); const y = {};
+        if ("yetkazish_turi" in d) { y.yetkazish_turi = d.yetkazish_turi === "foiz" ? "foiz" : "summa"; y.yetkazish_qiymat = Math.max(0, +d.yetkazish_qiymat || 0); if (y.yetkazish_turi === "foiz" && y.yetkazish_qiymat > 100) return X("Foiz 100 dan oshmasin") }
+        for (const k of ["tel", "ish_vaqti", "manzil"]) if (k in d) { y[k] = String(d[k] || "").trim(); if (!y[k]) return X("Bo‘sh qoldirib bo‘lmaydi") }
+        for (const k of ["tg_token", "tg_rahbar", "tg_kuryer"]) if (k in d) y[k] = String(d[k] || "").trim();
+        db.sozlama = { ...(db.sozlama || {}), ...y }; return fin() }
+      case "tg_chatlar": case "tg_sinov": return X("Namuna rejimida Telegram ishlamaydi. Hostingga yuklangach sinab ko‘ring");
       case "buyurtma_holat": {
         if (!kerak("admin", "kuryer")) return X("Avval tizimga kiring", 401);
         const ok = rol === "admin" ? ["yangi", "qabul", "yolda", "yetkazildi", "bekor"] : ["qabul", "yolda", "yetkazildi"];

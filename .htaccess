@@ -1,0 +1,25 @@
+# Naturelle sayti uchun hosting sozlamalari
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# data/ papkasidagi ma'lumotlarni brauzerdan ochib bo'lmaydi
+RewriteRule ^data/ - [F,L]
+
+# SSL (https) yoqilgandan keyin quyidagi 3 qatordagi # belgisini olib tashlang:
+# RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.(jpg|jpeg|png|webp|svg)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(html|js|php)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

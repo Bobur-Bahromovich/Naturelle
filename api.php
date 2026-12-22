@@ -3,7 +3,8 @@
 declare(strict_types=1);
 date_default_timezone_set('Asia/Tashkent');
 session_name('naturelle');
-session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 30, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
+$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 30, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => $https]);
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -11,6 +12,7 @@ header('Cache-Control: no-store');
 const DIR = __DIR__ . '/data';
 const DB = DIR . '/db.json';
 const CFG = DIR . '/config.json';
+define('TG', getenv('NATURELLE_TG_URL') ?: 'https://api.telegram.org');
 
 function javob(array $d, int $kod = 200): void { http_response_code($kod); echo json_encode(['naturelle' => 1] + $d, JSON_UNESCAPED_UNICODE); exit; }
 function xato(string $m, int $kod = 400): void { javob(['ok' => false, 'xato' => $m], $kod); }
@@ -43,6 +45,38 @@ function rol(): ?string { return $_SESSION['rol'] ?? null; }
 function kerak(string ...$rollar): void { if (!in_array(rol(), $rollar, true)) xato('Avval tizimga kiring', 401); }
 function yangiId(string $p): string { return $p . bin2hex(random_bytes(4)); }
 
+function sozlama(array $db): array { return ($db['sozlama'] ?? []) + ['tel' => '+998 88 453 88 88', 'ish_vaqti' => 'Har kuni 8:00–18:00', 'manzil' => 'Xorazm viloyati, Xonqa']; }
+function aloqa(array $db): array { $s = sozlama($db); return ['tel' => $s['tel'], 'ish_vaqti' => $s['ish_vaqti'], 'manzil' => $s['manzil']]; }
+// Telegram orqali xabar yuborish. Xato bo'lsa, buyurtma baribir saqlanadi.
+function tg(string $token, string $chat, string $matn): bool {
+  if ($token === '' || $chat === '') return false;
+  $url = TG . '/bot' . $token . '/sendMessage';
+  $body = http_build_query(['chat_id' => $chat, 'text' => $matn, 'disable_web_page_preview' => 'true']);
+  if (function_exists('curl_init')) {
+    $c = curl_init($url); curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_CONNECTTIMEOUT => 4]);
+    $j = curl_exec($c); curl_close($c);
+  } else {
+    $j = @file_get_contents($url, false, stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/x-www-form-urlencoded\r\n", 'content' => $body, 'timeout' => 6]]));
+  }
+  $d = json_decode((string)$j, true); return !empty($d['ok']);
+}
+function tgGet(string $token, string $metod): ?array {
+  $url = TG . '/bot' . $token . '/' . $metod;
+  if (function_exists('curl_init')) { $c = curl_init($url); curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6]); $j = curl_exec($c); curl_close($c); }
+  else $j = @file_get_contents($url, false, stream_context_create(['http' => ['timeout' => 6]]));
+  return json_decode((string)$j, true) ?: null;
+}
+function somF(int $n): string { return number_format($n, 0, '', ' ') . ' so‘m'; }
+function tgBuyurtma(array $db, array $b): void {
+  $s = sozlama($db); $t = trim((string)($s['tg_token'] ?? '')); if ($t === '') return;
+  $joy = !empty($b['lat']) ? "\nXarita: https://yandex.uz/maps/?pt={$b['lng']},{$b['lat']}&z=17" : '';
+  $bosh = "Yangi buyurtma №{$b['no']}" . ($b['turi'] === 'ulgurji' ? ' (ulgurji)' : '') . "\n" . ($b['ism'] ?: $b['korxona']) . ", {$b['tel']}" . ($b['izoh'] ? "\nIzoh: {$b['izoh']}" : '');
+  $rahbar = $bosh . "\n\n" . implode("\n", array_map(fn($i) => "• {$i['nom']}" . ($i['hajm'] ? " {$i['hajm']}" : '') . " × {$i['son']} = " . somF($i['narx'] * $i['son']), $b['items']))
+    . (!empty($b['yetkazish']) ? "\nYetkazib berish: " . somF($b['yetkazish']) : '') . "\nJami: " . somF($b['jami']) . $joy;
+  $kuryer = $bosh . "\n\n" . implode("\n", array_map(fn($i) => "• {$i['nom']}" . ($i['hajm'] ? " {$i['hajm']}" : '') . " × {$i['son']}", $b['items'])) . $joy;
+  foreach (preg_split('/[\s,]+/', (string)($s['tg_rahbar'] ?? ''), -1, PREG_SPLIT_NO_EMPTY) as $c) tg($t, $c, $rahbar);
+  foreach (preg_split('/[\s,]+/', (string)($s['tg_kuryer'] ?? ''), -1, PREG_SPLIT_NO_EMPTY) as $c) tg($t, $c, $kuryer);
+}
 function yetkazish(array $db): array { $s = $db['sozlama'] ?? []; return ['turi' => ($s['yetkazish_turi'] ?? '') === 'foiz' ? 'foiz' : 'summa', 'qiymat' => (float)($s['yetkazish_qiymat'] ?? 0)]; }
 function yetHaqi(array $y, int $m): int { if (!$m) return 0; return $y['turi'] === 'foiz' ? (int)(round($m * $y['qiymat'] / 100 / 100) * 100) : (int)round($y['qiymat']); }
 // Hozir amaldagi aksiyalar va mahsulotlarning amaldagi narxi
@@ -74,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $a !== 'rasm') {
 switch ($a) {
 case 'katalog':
   $db = oqi(); [$m, $ak] = amaldagi($db);
-  javob(['ok' => true, 'mahsulotlar' => $m, 'aksiyalar' => $ak, 'yetkazish' => yetkazish($db)]);
+  javob(['ok' => true, 'mahsulotlar' => $m, 'aksiyalar' => $ak, 'yetkazish' => yetkazish($db), 'aloqa' => aloqa($db)]);
 
 case 'buyurtma':
   $turi = ($kirish['turi'] ?? '') === 'ulgurji' ? 'ulgurji' : 'chakana';
@@ -98,13 +132,16 @@ case 'buyurtma':
     if (!$qator) return null;
     $yet = $turi === 'chakana' ? yetHaqi(yetkazish($db), $jami) : 0;
     $no = (int)($db['keyingi'] ?? 1); $db['keyingi'] = $no + 1;
-    $db['buyurtmalar'][] = ['id' => yangiId('b'), 'no' => $no, 'vaqt' => date('c'), 'turi' => $turi, 'ism' => $ism, 'tel' => $tel,
+    $db['buyurtmalar'][] = $b = ['id' => yangiId('b'), 'no' => $no, 'vaqt' => date('c'), 'turi' => $turi, 'ism' => $ism, 'tel' => $tel,
       'manzil' => matn($kirish['manzil'] ?? ''), 'izoh' => matn($kirish['izoh'] ?? '', 500), 'korxona' => matn($kirish['korxona'] ?? '', 120),
       'davr' => matn($kirish['davr'] ?? '', 60), 'lat' => $lat, 'lng' => $lng, 'items' => $qator, 'mahsulot_summa' => $jami, 'yetkazish' => $yet, 'jami' => $jami + $yet, 'holat' => 'yangi'];
-    return $no;
+    return $b;
   });
   if (!$no) xato('Savat bo‘sh yoki mahsulot sotuvda yo‘q');
-  javob(['ok' => true, 'no' => $no]);
+  // Javobni darhol qaytarib, Telegram xabarini keyin yuboramiz
+  $b = $no; echo json_encode(['naturelle' => 1, 'ok' => true, 'no' => $b['no']], JSON_UNESCAPED_UNICODE);
+  if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); else { @ob_flush(); @flush(); }
+  tgBuyurtma(oqi(), $b); exit;
 
 case 'xabar':
   $t = matn($kirish['matn'] ?? '', 1500); if ($t === '') xato('Xabar matnini yozing');
@@ -112,7 +149,11 @@ case 'xabar':
     $db['xabarlar'][] = ['id' => yangiId('x'), 'vaqt' => date('c'), 'ism' => matn($kirish['ism'] ?? '', 80), 'mavzu' => matn($kirish['mavzu'] ?? '', 40), 'matn' => $t];
     $db['xabarlar'] = array_slice($db['xabarlar'], -300);
   });
-  javob(['ok' => true]);
+  echo json_encode(['naturelle' => 1, 'ok' => true]);
+  if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); else { @ob_flush(); @flush(); }
+  $s = sozlama(oqi()); $tk = trim((string)($s['tg_token'] ?? ''));
+  foreach (preg_split('/[\s,]+/', (string)($s['tg_rahbar'] ?? ''), -1, PREG_SPLIT_NO_EMPTY) as $c) tg($tk, $c, "Saytdan yangi xabar (" . matn($kirish['mavzu'] ?? '', 40) . ")\n" . matn($kirish['ism'] ?? '', 80) . "\n\n" . $t);
+  exit;
 
 case 'holat':
   javob(['ok' => true, 'rol' => rol(), 'sozlangan' => !empty(cfg()['admin'])]);
@@ -127,10 +168,14 @@ case 'sozla':
   javob(['ok' => true, 'rol' => 'admin']);
 
 case 'kirish':
+  $ip = substr(hash('sha256', $_SERVER['REMOTE_ADDR'] ?? ''), 0, 16); $uf = DIR . '/urinish.json';
+  $ur = json_decode((string)@file_get_contents($uf), true) ?: []; $hozir = time();
+  $ur = array_filter($ur, fn($x) => $x['t'] > $hozir - 900);
+  if (count(array_filter($ur, fn($x) => $x['ip'] === $ip)) >= 8) xato('Juda ko‘p noto‘g‘ri urinish. 15 daqiqadan keyin qayta urinib ko‘ring.', 429);
   $c = cfg(); $p = (string)($kirish['parol'] ?? ''); $r = null;
   if (!empty($c['admin']) && password_verify($p, $c['admin'])) $r = 'admin';
   elseif (!empty($c['kuryer']) && password_verify($p, $c['kuryer'])) $r = 'kuryer';
-  if (!$r) { sleep(1); xato('Parol noto‘g‘ri', 403); }
+  if (!$r) { $ur[] = ['ip' => $ip, 't' => $hozir]; file_put_contents($uf, json_encode(array_values($ur)), LOCK_EX); sleep(1); xato('Parol noto‘g‘ri', 403); }
   session_regenerate_id(true); $_SESSION['rol'] = $r;
   javob(['ok' => true, 'rol' => $r]);
 
@@ -150,7 +195,7 @@ case 'kuryer':
   javob(['ok' => true, 'buyurtmalar' => $l]);
 
 case 'admin':
-  kerak('admin'); $db = oqi(); unset($db['keyingi']); $db['yetkazish'] = yetkazish($db);
+  kerak('admin'); $db = oqi(); unset($db['keyingi']); $db['yetkazish'] = yetkazish($db); $db['sozlama'] = sozlama($db);
   javob(['ok' => true] + $db);
 
 case 'buyurtma_holat':
@@ -239,10 +284,33 @@ case 'xabar_ochir':
   javob(['ok' => true]);
 
 case 'sozlama':
-  kerak('admin'); $t = ($kirish['yetkazish_turi'] ?? '') === 'foiz' ? 'foiz' : 'summa'; $q = max(0, (float)($kirish['yetkazish_qiymat'] ?? 0));
-  if ($t === 'foiz' && $q > 100) xato('Foiz 100 dan oshmasin');
-  ozgartir(function (array &$db) use ($t, $q) { $db['sozlama'] = ['yetkazish_turi' => $t, 'yetkazish_qiymat' => $q]; });
+  kerak('admin'); $k = $kirish; $y = [];
+  if (array_key_exists('yetkazish_turi', $k)) { $y['yetkazish_turi'] = $k['yetkazish_turi'] === 'foiz' ? 'foiz' : 'summa'; $y['yetkazish_qiymat'] = max(0, (float)($k['yetkazish_qiymat'] ?? 0));
+    if ($y['yetkazish_turi'] === 'foiz' && $y['yetkazish_qiymat'] > 100) xato('Foiz 100 dan oshmasin'); }
+  foreach (['tel' => 30, 'ish_vaqti' => 60, 'manzil' => 120] as $kalit => $max) if (array_key_exists($kalit, $k)) { $y[$kalit] = matn($k[$kalit], $max); if ($y[$kalit] === '') xato('Bo‘sh qoldirib bo‘lmaydi'); }
+  if (array_key_exists('tg_token', $k)) { $y['tg_token'] = trim(matn($k['tg_token'], 80)); if ($y['tg_token'] !== '' && !preg_match('/^\d+:[\w-]{30,}$/', $y['tg_token'])) xato('Bot tokeni noto‘g‘ri ko‘rinishda'); }
+  foreach (['tg_rahbar', 'tg_kuryer'] as $kalit) if (array_key_exists($kalit, $k)) $y[$kalit] = preg_replace('/[^\d,\- ]/', '', matn($k[$kalit], 120));
+  ozgartir(function (array &$db) use ($y) { $db['sozlama'] = array_merge($db['sozlama'] ?? [], $y); });
   javob(['ok' => true]);
+
+case 'tg_chatlar':
+  kerak('admin'); $t = trim((string)($kirish['tg_token'] ?? '')) ?: trim((string)(sozlama(oqi())['tg_token'] ?? ''));
+  if ($t === '') xato('Avval bot tokenini yozing');
+  $u = tgGet($t, 'getUpdates?limit=50');
+  if (!$u) xato('Telegram bilan bog‘lanib bo‘lmadi. Hosting tashqi ulanishga ruxsat bermayotgan bo‘lishi mumkin.');
+  if (empty($u['ok'])) xato('Token noto‘g‘ri yoki bot o‘chirilgan');
+  $ch = [];
+  foreach ($u['result'] as $x) { $m = $x['message'] ?? $x['my_chat_member'] ?? null; $c = $m['chat'] ?? null; if (!$c) continue;
+    $ch[(string)$c['id']] = ['id' => (string)$c['id'], 'nom' => trim(($c['first_name'] ?? '') . ' ' . ($c['last_name'] ?? '')) ?: ($c['title'] ?? ''), 'user' => $c['username'] ?? '']; }
+  javob(['ok' => true, 'chatlar' => array_values($ch)]);
+
+case 'tg_sinov':
+  kerak('admin'); $s = sozlama(oqi()); $t = trim((string)($s['tg_token'] ?? '')); $n = 0;
+  if ($t === '') xato('Avval bot tokenini saqlang');
+  foreach (['tg_rahbar' => 'rahbarga', 'tg_kuryer' => 'yetkazib beruvchiga'] as $kalit => $kim)
+    foreach (preg_split('/[\s,]+/', (string)($s[$kalit] ?? ''), -1, PREG_SPLIT_NO_EMPTY) as $c) $n += tg($t, $c, "Naturelle: sinov xabari ($kim). Yangi buyurtmalar shu yerga keladi.") ? 1 : 0;
+  if (!$n) xato('Xabar yuborilmadi. Chat ID va tokenni tekshiring, botga avval /start yozilgan bo‘lsin.');
+  javob(['ok' => true, 'soni' => $n]);
 
 case 'parol':
   kerak('admin'); $c = cfg(); $kim = ($kirish['kim'] ?? '') === 'kuryer' ? 'kuryer' : 'admin'; $p = (string)($kirish['parol'] ?? '');

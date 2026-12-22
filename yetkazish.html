@@ -29,6 +29,8 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:3}header
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:9}
 #namuna{background:#fff4d6;color:#6b4e00;font-size:14px;padding:8px 0}
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#16256b">
+<style>.nodlg dialog{display:none}.nodlg dialog[open]{display:block;position:fixed;inset:0;z-index:60;margin:0;width:100%;max-width:none;height:100%;max-height:none;overflow:auto;background:#fff}</style>
 </head>
 <body>
 <section id="kirish" hidden><form class="card" id="f">
@@ -43,7 +45,8 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:3}header
 </div>
 <div id="toast" hidden role="status"></div>
 
-<script src="api.js?v=3"></script>
+<script src="api.js?v=4"></script>
+<script>if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){document.documentElement.classList.add("nodlg");document.querySelectorAll("dialog").forEach(d=>{d.showModal=d.show=function(){d.setAttribute("open","");d.open=true};d.close=function(){d.removeAttribute("open");d.open=false}})}</script>
 <script>
 {
 const $=i=>document.getElementById(i);
