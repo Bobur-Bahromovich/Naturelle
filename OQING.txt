@@ -1,0 +1,79 @@
+NATURELLE SAYTI — CLOUDFLARE'GA JOYLASH
+=======================================
+
+Papkalar:
+  public/     — sayt sahifalari, rasmlar (index.html, admin.html, yetkazish.html)
+  functions/  — server qismi (buyurtmalar, admin panel, kuryer oynasi)
+
+Hech narsa o'rnatish shart emas. Hammasi brauzerda qilinadi.
+
+
+1. CLOUDFLARE AKKAUNT
+   dash.cloudflare.com saytida ro'yxatdan o'ting (email bilan).
+
+
+2. BAZA YARATISH (D1)
+   Chap menyu: Storage & databases -> D1 SQL database -> Create
+   Nomi: naturelle  -> Create.
+   Jadvallarni sayt o'zi yaratadi, boshqa hech narsa qilmang.
+
+
+3. SAYTNI GITHUB'DAN ULASH
+   Chap menyu: Workers & Pages -> Create
+   "Pages" bo'limini tanlang (Workers emas) -> Import an existing Git repository
+   GitHub'ni ulang va repozitoriyni tanlang: Bobur-Bahromovich/naturelle
+
+   Sozlamalar:
+     Production branch:      cloudflare
+     Framework preset:       None
+     Build command:          (bo'sh qoldiring)
+     Build output directory: public
+
+   Save and Deploy ni bosing. Bir daqiqada sayt
+   https://<nom>.pages.dev manzilida ochiladi.
+
+
+4. BAZANI SAYTGA ULASH (eng muhim qadam)
+   Loyiha ichida: Settings -> Bindings -> Add -> D1 database
+     Variable name: DB          (aynan katta harflar bilan DB)
+     D1 database:   naturelle
+   Save.
+
+   Keyin: Deployments -> oxirgi deploy yonidagi "..." -> Retry deployment.
+   (Baza yangi deploy'dan keyin ulanadi.)
+
+
+5. PAROLLARNI O'RNATISH (darhol qiling)
+   https://<nom>.pages.dev/admin.html ni oching.
+   Birinchi kirgan odam parollarni o'rnatadi, shuning uchun buni birinchi
+   bo'lib o'zingiz qiling:
+     - Rahbar paroli    -> admin panel uchun
+     - Kuryer paroli    -> yetkazish.html oynasi uchun
+   Parollarni keyin Sozlamalar bo'limidan almashtirsa bo'ladi.
+
+
+6. DOMEN SOTIB OLISH VA ULASH
+   Chap menyu: Domain Registration -> Register Domains
+   Nomni qidiring (masalan naturelle-xonqa.com), sotib oling.
+   To'lov: faqat xalqaro Visa yoki Mastercard (Humo/Uzcard o'tmaydi).
+
+   Keyin Pages loyihasi ichida: Custom domains -> Set up a custom domain
+   -> domenni yozing -> Activate. SSL (https) o'zi yoqiladi.
+
+
+7. KUNDALIK ISH
+   Sayt:              https://domen/
+   Rahbar paneli:     https://domen/admin.html
+   Kuryer oynasi:     https://domen/yetkazish.html
+
+   Zaxira: admin panel -> Sozlamalar -> Zaxira. Haftada bir marta yuklab oling.
+
+
+XATOLAR
+   "Baza ulanmagan" yozuvi chiqsa  -> 4-qadamni qiling va Retry deployment bosing.
+   Sayt eski ko'rinishda ochilsa  -> sahifani yangilang (Ctrl+F5).
+
+
+NARX
+   Domen: yiliga taxminan 10-11 dollar (.com).
+   Hosting va baza: Cloudflare'ning bepul limiti ichida (kuniga 100 000 so'rov).
