@@ -181,7 +181,8 @@ dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));
 <div class="two"><label>Narx, so‘m<input id="mf-narx" type="number" min="1" inputmode="numeric" required></label><label>Ulgurji narx<input id="mf-opt" type="number" min="0" inputmode="numeric"></label></div>
 <label>Qisqa izoh<input id="mf-izoh" placeholder="3,2% yog‘li, quyuq"></label>
 <label>Rasm</label><div class="prev"><img id="mf-img" alt=""><div><input id="mf-file" type="file" accept="image/jpeg,image/png,image/webp" style="min-height:auto;border:0;padding:0"><p class="note">JPG, PNG yoki WEBP</p></div></div>
-<label class="chk" style="margin-top:14px"><input type="checkbox" id="mf-bor" checked>Sotuvda (saytda ko‘rinadi)</label>
+<label class="chk" style="margin-top:14px"><input type="checkbox" id="mf-kg">Kilolab sotiladi (narx 1 kg uchun, 0,5 kg qadam bilan)</label>
+<label class="chk" style="margin-top:8px"><input type="checkbox" id="mf-bor" checked>Sotuvda (saytda ko‘rinadi)</label>
 <p class="err" id="mf-er" role="alert"></p>
 <div class="row sp"><button type="button" class="qz" id="mf-del">O‘chirish</button><button id="mf-ok">Saqlash</button></div>
 </form></dialog>
@@ -203,7 +204,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));
 </form></dialog>
 <div id="toast" hidden role="status"></div>
 
-<script src="api.js?v=5"></script>
+<script src="api.js?v=6"></script>
 <script>if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){document.documentElement.classList.add("nodlg");document.querySelectorAll("dialog").forEach(d=>{d.showModal=d.show=function(){d.setAttribute("open","");d.open=true};d.close=function(){d.removeAttribute("open");d.open=false}})}</script>
 <script>
 {
@@ -266,7 +267,7 @@ function hisobot(){
  const dan=oraliq(), bl=D.buyurtmalar.filter(b=>Date.parse(b.vaqt)>=dan&&b.holat!=="bekor"), yet=bl.filter(b=>b.holat==="yetkazildi"), kut=bl.filter(b=>b.holat!=="yetkazildi");
  const tushum=yet.reduce((s,b)=>s+b.jami,0), kutil=kut.reduce((s,b)=>s+b.jami,0), dk=dan?kun(new Date(dan)):"";
  const ks=D.kassa.filter(k=>!dk||k.sana>=dk), kir=ks.filter(k=>k.turi==="kirim").reduce((s,k)=>s+k.summa,0), chq=ks.filter(k=>k.turi==="chiqim").reduce((s,k)=>s+k.summa,0);
- const sof=tushum+kir-chq, dona=yet.reduce((s,b)=>s+b.items.reduce((t,i)=>t+i.son,0),0);
+ const sof=tushum+kir-chq, dona=yet.reduce((s,b)=>s+b.items.reduce((t,i)=>t+(i.kg?1:i.son),0),0);
  $("kpi").innerHTML=`<div class="katta"><span>Sof natija (tushum + kirim − chiqim)</span><b style="color:${sof<0?"#ffb3bf":"#b9f3cf"}">${sof<0?"−":""}${som(Math.abs(sof))}</b></div>
  <div>Buyurtmalar<b>${bl.length}</b><span class="note">${yet.length} tasi yetkazilgan</span></div><div>Sotuvdan tushum<b class="kir">${som(tushum)}</b><span class="note">${dona} dona, yetkazishdan ${som(yet.reduce((s,b)=>s+(b.yetkazish||0),0))}</span></div>
  <div>Kutilayotgan<b>${som(kutil)}</b><span class="note">${kut.length} ta buyurtma</span></div><div>Boshqa kirim<b class="kir">${som(kir)}</b></div><div>Chiqim<b class="chq">${som(chq)}</b></div>
@@ -275,9 +276,9 @@ function hisobot(){
  const sm=Object.fromEntries(kunlar.map(k=>[k,0]));D.buyurtmalar.forEach(b=>{if(b.holat!=="yetkazildi")return;const k=kun(new Date(b.vaqt));if(k in sm)sm[k]+=b.jami});
  const mx=Math.max(1,...Object.values(sm)), oz=kunlar.length>14;
  $("kun").innerHTML=kunlar.map((k,i)=>`<div title="${k}: ${som(sm[k])}"><i style="height:${sm[k]/mx*100}%"></i>${!oz||i%5===0||i===kunlar.length-1?+k.slice(8):""}</div>`).join("");
- const agg={};yet.forEach(b=>b.items.forEach(i=>{const k=i.nom+(i.hajm&&!i.toplam?" "+i.hajm:"");agg[k]=agg[k]||{son:0,sum:0};agg[k].son+=i.son;agg[k].sum+=i.son*i.narx}));
+ const agg={};yet.forEach(b=>b.items.forEach(i=>{const k=i.nom+(i.hajm&&!i.toplam?" "+i.hajm:"");agg[k]=agg[k]||{son:0,sum:0};agg[k].son+=i.son;agg[k].sum+=Math.round(i.son*i.narx);agg[k].kg=i.kg}));
  const ta=Object.entries(agg).sort((a,b)=>b[1].sum-a[1].sum).slice(0,10), tm=Math.max(1,...ta.map(x=>x[1].sum));
- $("top").innerHTML=ta.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v.sum/tm*100}%"></i><b>${v.son} dona · ${som(v.sum)}</b></div>`).join("")||`<p class="note" style="margin-top:14px">Bu davrda yetkazilgan buyurtma yo‘q.</p>`;
+ $("top").innerHTML=ta.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v.sum/tm*100}%"></i><b>${v.kg?String(v.son).replace(".",",")+" kg":v.son+" dona"} · ${som(v.sum)}</b></div>`).join("")||`<p class="note" style="margin-top:14px">Bu davrda yetkazilgan buyurtma yo‘q.</p>`;
 }
 $("per").onclick=e=>{const b=e.target.closest("[data-p]");if(b){per=b.dataset.p;hisobot()}};
 
@@ -290,7 +291,7 @@ function buyurtmalar(){
  $("blist").innerHTML=l.slice(0,200).map(b=>`<article class="b ${b.holat==="yangi"?"yangi":""}"><div class="bh"><h3>№ ${b.no}<span class="tur ${b.turi==="chakana"?"ch":""}">${b.turi==="ulgurji"?"Ulgurji":"Chakana"}</span></h3><span class="pill p-${b.holat}">${HOLAT[b.holat]}</span></div>
  <p class="note">${vaqtM(b.vaqt)}</p>
  <div class="ik"><b>${esc(b.ism||b.korxona||"—")}</b> · <a href="tel:${esc(b.tel.replace(/[^\d+]/g,""))}">${esc(b.tel)}</a>${b.lat?`<br><a href="https://yandex.uz/maps/?pt=${+b.lng},${+b.lat}&z=17&l=map" target="_blank" rel="noopener">Manzilni xaritada ko‘rish</a>`:b.manzil?`<br>Manzil: ${esc(b.manzil)}`:""}${b.davr?`<br>Davriylik: ${esc(b.davr)}`:""}${b.izoh?`<br>Izoh: ${esc(b.izoh)}`:""}</div>
- ${b.items.map(i=>`<div class="it"><div>${esc(i.nom)}${i.hajm?` <span>${esc(i.hajm)}</span>`:""}</div><b>${i.son} × ${som(i.narx)}</b></div>`).join("")}
+ ${b.items.map(i=>`<div class="it"><div>${esc(i.nom)}${i.hajm?` <span>${esc(i.hajm)}</span>`:""}</div><b>${i.kg?String(i.son).replace(".",",")+" kg":i.son} × ${som(i.narx)}${i.kg?"/kg":""}</b></div>`).join("")}
  ${b.yetkazish?`<div class="it"><div>Yetkazib berish</div><b>${som(b.yetkazish)}</b></div>`:""}<div class="jami"><span>Jami</span><span>${som(b.jami)}</span></div>
  <div class="row akt">${AMAL[b.holat].map(([h,t,k])=>`<button type="button" class="sm ${k}" data-b="${b.id}" data-hl="${h}">${t}</button>`).join("")}</div></article>`).join("")||`<div class="bos">Bu bo‘limda buyurtma yo‘q.</div>`;
 }
@@ -313,11 +314,11 @@ $("mlist").onclick=e=>{const b=e.target.closest("[data-ed]");if(b)mOch(D.mahsulo
 let mJoriy=null,mRasm=null;
 function mOch(p){mJoriy=p||null;mRasm=null;$("m-t").textContent=p?"Mahsulotni tahrirlash":"Yangi mahsulot";
  $("turlar").innerHTML=[...new Set(D.mahsulotlar.map(x=>x.tur))].map(t=>`<option value="${esc(t)}">`).join("");
- $("mf-nom").value=p?.nom||"";$("mf-hajm").value=p?.hajm||"";$("mf-tur").value=p?.tur||"";$("mf-narx").value=p?.narx||"";$("mf-opt").value=p?.opt||"";$("mf-izoh").value=p?.izoh||"";$("mf-bor").checked=p?!!p.bor:true;
+ $("mf-nom").value=p?.nom||"";$("mf-hajm").value=p?.hajm||"";$("mf-tur").value=p?.tur||"";$("mf-narx").value=p?.narx||"";$("mf-opt").value=p?.opt||"";$("mf-izoh").value=p?.izoh||"";$("mf-bor").checked=p?!!p.bor:true;$("mf-kg").checked=!!p?.kg;
  $("mf-img").src=imgM(p);$("mf-file").value="";$("mf-er").textContent="";$("mf-del").hidden=!p;$("mf-del").textContent="O‘chirish";$("m-dlg").showModal()}
 $("m-yangi").onclick=()=>mOch(null);
 $("mf-file").onchange=async()=>{const f=$("mf-file").files[0];if(!f)return;$("mf-er").textContent="Rasm yuklanmoqda…";const r=await API.rasm(f);if(!r.ok){$("mf-er").textContent=r.xato;return}mRasm=r.img;$("mf-img").src=esc(imgSrc(r.img));$("mf-er").textContent=""};
-$("m-form").onsubmit=async e=>{e.preventDefault();const o={id:mJoriy?.id,nom:$("mf-nom").value,hajm:$("mf-hajm").value,tur:$("mf-tur").value,narx:+$("mf-narx").value,opt:+$("mf-opt").value,izoh:$("mf-izoh").value,bor:$("mf-bor").checked};if(mRasm)o.img=mRasm;
+$("m-form").onsubmit=async e=>{e.preventDefault();const o={id:mJoriy?.id,nom:$("mf-nom").value,hajm:$("mf-hajm").value,tur:$("mf-tur").value,narx:+$("mf-narx").value,opt:+$("mf-opt").value,izoh:$("mf-izoh").value,bor:$("mf-bor").checked,kg:$("mf-kg").checked};if(mRasm)o.img=mRasm;
  const r=await API.call("mahsulot",o);if(!r.ok)return $("mf-er").textContent=r.xato;$("m-dlg").close();toast("Saqlandi");yukla()};
 $("mf-del").onclick=async()=>{const b=$("mf-del");if(b.textContent!=="Rostdan o‘chirilsinmi?"){b.textContent="Rostdan o‘chirilsinmi?";return}const r=await API.call("mahsulot_ochir",{id:mJoriy.id});if(!r.ok)return toast(r.xato);$("m-dlg").close();toast("O‘chirildi");yukla()};
 
@@ -379,7 +380,7 @@ let ySozlandi=false;
 const yuklab=(nom,matn,tur)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([matn],{type:tur}));a.download=nom;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 $("z-json").onclick=()=>yuklab(`naturelle-zaxira-${kun()}.json`,JSON.stringify(D,null,1),"application/json");
 $("z-csv").onclick=()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`,H=["Raqam","Sana","Turi","Holat","Mijoz","Telefon","Mahsulotlar","Mahsulotlar summasi","Yetkazib berish","Jami","Xarita"];
- const rows=D.buyurtmalar.map(b=>[b.no,new Date(b.vaqt).toLocaleString("ru-RU"),b.turi==="ulgurji"?"Ulgurji":"Chakana",HOLAT[b.holat],b.ism||b.korxona,b.tel,b.items.map(i=>`${i.nom}${i.hajm?" "+i.hajm:""} x${i.son}`).join("; "),b.mahsulot_summa??b.jami,b.yetkazish||0,b.jami,b.lat?`https://yandex.uz/maps/?pt=${b.lng},${b.lat}&z=17`:""]);
+ const rows=D.buyurtmalar.map(b=>[b.no,new Date(b.vaqt).toLocaleString("ru-RU"),b.turi==="ulgurji"?"Ulgurji":"Chakana",HOLAT[b.holat],b.ism||b.korxona,b.tel,b.items.map(i=>`${i.nom}${i.hajm?" "+i.hajm:""} x${i.son}${i.kg?" kg":""}`).join("; "),b.mahsulot_summa??b.jami,b.yetkazish||0,b.jami,b.lat?`https://yandex.uz/maps/?pt=${b.lng},${b.lat}&z=17`:""]);
  yuklab(`naturelle-buyurtmalar-${kun()}.csv`,"\ufeff"+[H,...rows].map(r=>r.map(q).join(";")).join("\r\n"),"text/csv;charset=utf-8")};
 function sozlamalar(){if(!ySozlandi&&D.yetkazish){document.querySelector(`input[name=yt][value=${D.yetkazish.turi}]`).checked=true;$("y-q").value=D.yetkazish.qiymat||0;ySozlandi=true}yMisol();const u=p=>new URL(p,location.href).href;$("l-sayt").textContent=u("index.html");$("l-kur").textContent=u("yetkazish.html")}
 $("l-copy").onclick=async()=>{try{await navigator.clipboard.writeText($("l-kur").textContent);toast("Nusxa olindi")}catch(e){toast("Nusxa olinmadi, havolani qo‘lda ko‘chiring")}};

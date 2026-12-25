@@ -53,7 +53,7 @@ label input,label textarea,label select{display:block;width:100%;margin-top:5px}
 <style>
 header{position:sticky;top:0;z-index:5;background:#fff;padding:6px max(5vw,12px);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;gap:8px}
-.logo{font:700 23px/1 "Golos Text",sans-serif;letter-spacing:-.02em;text-decoration:none}header .logo{margin-right:auto}
+.logo{font:700 23px/1 "Golos Text",sans-serif;letter-spacing:-.02em;text-decoration:none}header .logo{margin-right:auto;display:flex;align-items:center}header .logo img{height:41px;width:auto;display:block}
 nav{display:flex;gap:22px;margin-right:14px}nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;border-bottom:2px solid transparent}nav a:hover,nav a[aria-current]{border-color:var(--blue)}
 .ic{background:none;color:var(--ink);padding:0;width:44px;flex:none;position:relative}.ic:hover{background:var(--tile);filter:none}.ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #n{position:absolute;top:2px;right:0;background:var(--red);color:#fff;border-radius:99px;min-width:19px;padding:0 5px;font:600 12px/19px "Golos Text",sans-serif}
@@ -70,7 +70,7 @@ nav a:hover{border-color:var(--line)}nav a[aria-current]{color:var(--blue);font-
 nav .nq{display:flex;justify-content:center;background:var(--blue);color:#fff;border:0;border-radius:10px;margin-top:16px;font-weight:600;font-size:16px}}
 </style>
 <header><div class="w">
-<a class="logo" href="#bosh">Naturelle</a>
+<a class="logo" href="#bosh"><img src="img/logo.png" alt="Naturelle" width="80" height="41"></a>
 <div id="fon" hidden></div><nav id="nav" aria-label="Asosiy"><div class="nt"><b>Menyu</b><button id="nx" class="ic" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><a href="#bosh">Bosh sahifa</a><a href="#mahsulotlar">Mahsulotlar</a><a href="#aksiyalar" id="nav-ak" hidden>Aksiyalar</a><a href="#ulgurji">Ulgurji</a><a href="#haqida">Korxona haqida</a><a href="#aloqa">Aloqa</a><a class="nq" href="tel:+998884538888">+998 88 453 88 88</a></nav>
 <button id="open" class="ic" type="button" aria-label="Savat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/><circle cx="9.5" cy="20.5" r="1"/><circle cx="17.5" cy="20.5" r="1"/></svg><span id="n" hidden>0</span></button>
 <button id="menu" class="ic" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -191,7 +191,7 @@ dialog{border:0;padding:22px;margin:0 0 0 auto;width:min(440px,100%);max-width:n
 .pin{width:34px;height:44px}.pin svg{display:block;filter:drop-shadow(0 3px 3px #0004)}
 .leaflet-container{font:inherit}
 </style>
-<script src="api.js?v=5"></script>
+<script src="api.js?v=6"></script>
 <script>if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){document.documentElement.classList.add("nodlg");document.querySelectorAll("dialog").forEach(d=>{d.showModal=d.show=function(){d.setAttribute("open","");d.open=true};d.close=function(){d.removeAttribute("open");d.open=false}})}</script>
 <script>
 {
@@ -222,13 +222,14 @@ const pic=p=>p&&p.img?`<img src="${esc(imgSrc(p.img))}" alt="${p.nom}" loading="
 let F=[], cart={}, tur="Hammasi", cur=null;
 const v=i=>$(i).value.trim();
 const save=()=>{try{localStorage.setItem("naturelle",JSON.stringify({cart,...Object.fromEntries(F.filter(f=>!/^w-/.test(f.id)).map(f=>[f.id,f.value]))}))}catch(e){}};
-const step=id=>`<span class="step"><button type="button" data-d="${id}" aria-label="${top_(id).nom}: bitta kamaytirish">−</button><span>${cart[id]}</span><button type="button" data-a="${id}" aria-label="${top_(id).nom}: bitta qo‘shish">+</button></span>`;
+const kgS=n=>String(n).replace(".",",")+" kg", qd=id=>top_(id)?.kg?0.5:1, miq=id=>top_(id)?.kg?kgS(cart[id]):cart[id];
+const step=id=>`<span class="step"><button type="button" data-d="${id}" aria-label="${top_(id).nom}: kamaytirish">−</button><span>${miq(id)}</span><button type="button" data-a="${id}" aria-label="${top_(id).nom}: qo‘shish">+</button></span>`;
 const add=(id,t="Qo‘shish")=>!top_(id)?"":cart[id]?step(id):`<button type="button" data-a="${id}" aria-label="${top_(id).nom}: savatga qo‘shish">${t}</button>`;
-const narxH=p=>`<b${p.eski?' class="ch"':""}>${p.eski?`<s class="es">${som(p.eski)}</s>`:""}${som(p.narx)}</b>`;
+const narxH=p=>`<b${p.eski?' class="ch"':""}>${p.eski?`<s class="es">${som(p.eski)}</s>`:""}${som(p.narx)}${p.kg?"<small> / kg</small>":""}</b>`;
 const card=p=>`<article class="p"><a href="#m-${p.id}"><div class="pic">${pic(p)}</div><h3>${p.nom}</h3></a><p>${p.hajm?p.hajm+". ":""}${p.izoh}${p.opt?`<span class="ul">Ulgurji: ${som(p.opt)}</span>`:""}</p><div class="row">${narxH(p)}${add(p.id,"+")}</div></article>`;
 const sana=d=>{const [y,m,k]=d.split("-");return `${+k}-${["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"][m-1]}`};
 const akard=a=>{const ps=a.ichida.map(i=>MAHSULOT.find(p=>p.id===i)).filter(Boolean);return `<article><div class="trio">${ps.map(pic).join("")}</div><h3>${a.nom}</h3><p>${a.izoh||ps.map(p=>p.nom+(p.hajm?" "+p.hajm:"")).join(", ")}</p><div><span class="pr">${som(a.narx)}</span>${a.eski>a.narx?`<s>${som(a.eski)}</s>`:""}</div>${a.tugash?`<p class="muddat">${sana(a.tugash)}gacha</p>`:""}<div class="cta2">${add(a.turi==="toplam"?a.id:a.ichida[0],a.turi==="toplam"?"To‘plamni qo‘shish":"Savatga")}</div></article>`};
-const jami=()=>Object.entries(cart).reduce((s,[k,n])=>s+(top_(k)?top_(k).narx*n:0),0);
+const jami=()=>Object.entries(cart).reduce((s,[k,n])=>s+(top_(k)?Math.round(top_(k).narx*n):0),0);
 const norm=s=>s.toLowerCase().replace(/[‘’'`ʻ]/g,"");
 const wq=()=>MAHSULOT.filter(p=>+v("w-"+p.id)>0);
 let YET={turi:"summa",qiymat:0}, joy=null;
@@ -276,12 +277,12 @@ function draw(){
  $("ha").innerHTML=$("promo").innerHTML=AKSIYA.map(akard).join("");
  const p=cur;
  if(p){
-  $("pd").innerHTML=`<p class="yol"><a href="#mahsulotlar">Mahsulotlar</a> / ${p.nom}</p><div class="two"><div><div class="pic">${pic(p)}</div>${p.extra?`<div class="gal">${[p.img,...p.extra].map(x=>`<img src="${esc(imgSrc(x))}" alt="${p.nom}" loading="lazy">`).join("")}</div>`:""}</div><div><h1>${p.nom}</h1><p class="lead">${p.izoh}.${p.hajm?" Hajmi: "+p.hajm+".":""}</p><p class="big${p.eski?" ch":""}">${p.eski?`<s class="es" style="font-size:16px">${som(p.eski)}</s>`:""}${som(p.narx)}</p>${p.opt?`<p style="margin:-6px 0 14px">Ulgurji narx: <b style="color:#1c6b4a">${som(p.opt)}</b></p>`:""}${add(p.id,"Savatga qo‘shish")}${p.mos&&p.mos.length?`<h2>Nimaga mos</h2><ul>${p.mos.map(m=>`<li>${m}</li>`).join("")}</ul>`:""}</div></div>`;
+  $("pd").innerHTML=`<p class="yol"><a href="#mahsulotlar">Mahsulotlar</a> / ${p.nom}</p><div class="two"><div><div class="pic">${pic(p)}</div>${p.extra?`<div class="gal">${[p.img,...p.extra].map(x=>`<img src="${esc(imgSrc(x))}" alt="${p.nom}" loading="lazy">`).join("")}</div>`:""}</div><div><h1>${p.nom}</h1><p class="lead">${p.izoh}.${p.hajm?" Hajmi: "+p.hajm+".":""}</p><p class="big${p.eski?" ch":""}">${p.eski?`<s class="es" style="font-size:16px">${som(p.eski)}</s>`:""}${som(p.narx)}${p.kg?' <small style="font-size:16px">/ kg</small>':""}</p>${p.kg?`<p class="note" style="margin:-6px 0 14px">Kilolab sotiladi: 0,5 kg, 1 kg, 1,5 kg va hokazo.</p>`:""}${p.opt?`<p style="margin:-6px 0 14px">Ulgurji narx: <b style="color:#1c6b4a">${som(p.opt)}</b></p>`:""}${add(p.id,"Savatga qo‘shish")}${p.mos&&p.mos.length?`<h2>Nimaga mos</h2><ul>${p.mos.map(m=>`<li>${m}</li>`).join("")}</ul>`:""}</div></div>`;
   $("rel").innerHTML=[...MAHSULOT.filter(x=>x!==p&&x.tur===p.tur),...MAHSULOT.filter(x=>x.tur!==p.tur)].slice(0,4).map(card).join("")}
  for(const k in cart)if(!top_(k))delete cart[k];
- const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ const n=Object.entries(cart).reduce((a,[k,b])=>a+(top_(k)?.kg?1:b),0);
  $("n").textContent=n;$("n").hidden=!n;$("open").setAttribute("aria-label",`Savat, ${n} ta mahsulot`);{const m=jami(),y=yetH(m);$("sum-m").textContent=som(m);$("sum-y").textContent=y?som(y):"Bepul";$("sum").textContent=som(m+y)}$("form").hidden=!n||!$("tayyor").hidden;
- $("items").innerHTML=Object.keys(cart).map(k=>`<div class="it"><div><b>${top_(k).nom}</b><br><span class="note">${top_(k).hajm||top_(k).izoh||""}${top_(k).hajm||top_(k).izoh?", ":""}${som(top_(k).narx*cart[k])}</span></div>${step(k)}</div>`).join("")||($("tayyor").hidden?"<p>Savat hozircha bo‘sh.</p>":"");
+ $("items").innerHTML=Object.keys(cart).map(k=>`<div class="it"><div><b>${top_(k).nom}</b><br><span class="note">${top_(k).kg?kgS(cart[k])+" × "+som(top_(k).narx)+" = ":(top_(k).hajm||top_(k).izoh||"")+(top_(k).hajm||top_(k).izoh?", ":"")}${som(Math.round(top_(k).narx*cart[k]))}</span></div>${step(k)}</div>`).join("")||($("tayyor").hidden?"<p>Savat hozircha bo‘sh.</p>":"");
  document.querySelectorAll("[data-cta]").forEach(x=>x.innerHTML=add(x.dataset.cta,"Savatga"));
  document.querySelectorAll("[data-narx]").forEach(x=>{const p=MAHSULOT.find(m=>m.id===x.dataset.narx);x.textContent=p?som(p.narx):""});
 }
@@ -304,7 +305,7 @@ $("izla").addEventListener("submit",e=>{e.preventDefault();$("q").value=$("qh").
 $("menu").onclick=()=>menyu(!$("nav").classList.contains("on"));
 document.addEventListener("click",e=>{
  const b=e.target.closest("button,a[data-t]");if(!b)return;const {a,d,t}=b.dataset;
- if(a)cart[a]=(cart[a]||0)+1;else if(d){if(--cart[d]<1)delete cart[d]}else if(t){tur=t;$("q").value=""}else return;
+ if(a)cart[a]=Math.round(((cart[a]||0)+qd(a))*2)/2;else if(d){cart[d]=Math.round((cart[d]-qd(d))*2)/2;if(cart[d]<qd(d))delete cart[d]}else if(t){tur=t;$("q").value=""}else return;
  const box=b.closest(".js")?.id;save();draw();if(!box)return;
  const s=x=>document.querySelector(`#${box} [${x}]`);
  (t?s(`data-t="${t}"`):(d&&s(`data-d="${d}"`))||s(`data-a="${a||d}"`))?.focus({preventScroll:true});

@@ -129,12 +129,13 @@ async function amal(a, ctx) {
         const qator = []; let jami = 0;
         const items = d.items && typeof d.items === "object" ? d.items : {};
         for (const [id, nn] of Object.entries(items)) {
-          const n = Math.min(son(nn), 10000); if (!n) continue;
+          const kg = !!mm[id]?.kg;
+          const n = kg ? Math.min(Math.round((parseFloat(nn) || 0) * 2) / 2, 1000) : Math.min(son(nn), 10000); if (!(n > 0)) continue;
           let q;
-          if (mm[id]) { const p = mm[id]; const narx = turi === "ulgurji" ? Math.round(p.opt || p.narx) : Math.round(p.narx); q = { id, nom: p.nom, hajm: p.hajm || "", narx, son: n }; }
+          if (mm[id]) { const p = mm[id]; const narx = turi === "ulgurji" ? Math.round(p.opt || p.narx) : Math.round(p.narx); q = { id, nom: p.nom, hajm: p.hajm || "", narx, son: n }; if (kg) q.kg = true; }
           else if (aa[id] && turi === "chakana") { const x = aa[id]; q = { id, nom: x.nom, hajm: "To‘plam: " + x.ichida.map(i => mm[i].nom + (mm[i].hajm ? " " + mm[i].hajm : "")).join(", "), narx: Math.round(x.narx), son: n, toplam: x.ichida }; }
           else continue;
-          qator.push(q); jami += q.narx * n;
+          qator.push(q); jami += Math.round(q.narx * n);
         }
         if (!qator.length) return null;
         const yet = turi === "chakana" ? yetHaqi(yetkazish(db), jami) : 0;
@@ -194,7 +195,7 @@ async function amal(a, ctx) {
       for (const b of [...db.buyurtmalar].reverse()) {
         if (b.holat === "bekor") continue;
         l.push({ id: b.id, no: b.no, vaqt: b.vaqt, turi: b.turi, ism: b.ism, tel: b.tel, manzil: b.manzil, izoh: b.izoh, korxona: b.korxona || "",
-          holat: b.holat, lat: b.lat ?? null, lng: b.lng ?? null, items: b.items.map(i => ({ nom: i.nom, hajm: i.hajm, son: i.son })) });
+          holat: b.holat, lat: b.lat ?? null, lng: b.lng ?? null, items: b.items.map(i => ({ nom: i.nom, hajm: i.hajm, son: i.son, ...(i.kg ? { kg: true } : {}) })) });
         if (l.length >= 300) break;
       }
       return ok({ buyurtmalar: l });
@@ -220,7 +221,7 @@ async function amal(a, ctx) {
       const nom = matn(d.nom, 80), narx = son(d.narx);
       if (!nom || !narx) throw new Xato("Nomi va narxini yozing");
       const id = await ozgartir(env, url, db => {
-        const y = { nom, hajm: matn(d.hajm, 30), narx, opt: son(d.opt) || null, tur: matn(d.tur, 40) || "Boshqa", izoh: matn(d.izoh, 160), bor: !!d.bor };
+        const y = { nom, hajm: matn(d.hajm, 30), narx, opt: son(d.opt) || null, tur: matn(d.tur, 40) || "Boshqa", izoh: matn(d.izoh, 160), bor: !!d.bor, kg: !!d.kg };
         if (d.img) y.img = matn(d.img, 200);
         const x = db.mahsulotlar.find(p => p.id === d.id);
         if (x) { Object.assign(x, y); return x.id; }

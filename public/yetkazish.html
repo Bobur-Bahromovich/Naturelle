@@ -45,7 +45,7 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:3}header
 </div>
 <div id="toast" hidden role="status"></div>
 
-<script src="api.js?v=5"></script>
+<script src="api.js?v=6"></script>
 <script>if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal){document.documentElement.classList.add("nodlg");document.querySelectorAll("dialog").forEach(d=>{d.showModal=d.show=function(){d.setAttribute("open","");d.open=true};d.close=function(){d.removeAttribute("open");d.open=false}})}</script>
 <script>
 {
@@ -71,7 +71,7 @@ function chiz(){
  <p class="note">${vaqt(b.vaqt)}</p>
  <div class="kim"><b>${esc(b.ism||b.korxona||"—")}</b><a href="tel:${esc(b.tel.replace(/[^\d+]/g,""))}">${esc(b.tel)}</a></div>
  ${b.lat?`<div class="man">Manzil xaritada belgilangan</div>`:b.manzil?`<div class="man">${esc(b.manzil)}</div>`:`<p class="note">Manzil belgilanmagan, telefon orqali aniqlang.</p>`}${b.izoh?`<p style="margin-bottom:6px"><b>Mo‘ljal:</b> ${esc(b.izoh)}</p>`:""}
- ${b.items.map(i=>`<div class="it"><div>${esc(i.nom)}${i.hajm?`<br><span>${esc(i.hajm)}</span>`:""}</div><b>× ${i.son}</b></div>`).join("")}
+ ${b.items.map(i=>`<div class="it"><div>${esc(i.nom)}${i.hajm?`<br><span>${esc(i.hajm)}</span>`:""}</div><b>${i.kg?String(i.son).replace(".",",")+" kg":"× "+i.son}</b></div>`).join("")}
  <div class="akt"><a class="btn gh" href="tel:${esc(b.tel.replace(/[^\d+]/g,""))}">Qo‘ng‘iroq</a>${b.lat?`<a class="btn gh" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${+b.lat},${+b.lng}">Google xarita</a><a class="btn bt" style="background:#ffd23f;color:#16256b" target="_blank" rel="noopener" href="https://yandex.uz/maps/?rtext=~${+b.lat},${+b.lng}&rtt=auto">Yo‘l ko‘rsatish (Yandex)</a>`:b.manzil?`<a class="btn gh" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=${encodeURIComponent(b.manzil)}">Xaritada</a>`:"<span></span>"}
  ${b.holat==="yangi"?`<button class="bt" data-id="${b.id}" data-h="qabul" type="button">Qabul qildim</button>`:b.holat==="qabul"?`<button class="bt" data-id="${b.id}" data-h="yolda" type="button">Yo‘lga chiqdim</button>`:b.holat==="yolda"?`<button class="bt yash" data-id="${b.id}" data-h="yetkazildi" type="button">Yetkazildi</button>`:""}</div></article>`).join("")||`<div class="bos">Bu yerda hozircha buyurtma yo‘q.</div>`;
 }
