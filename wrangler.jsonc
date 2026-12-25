@@ -1,0 +1,10 @@
+{
+  "name": "naturelle",
+  "main": "src/index.js",
+  "compatibility_date": "2025-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "naturelle", "database_id": "cc33746b-15db-4fcb-850e-f760ff0194e3" }
+  ],
+  "observability": { "enabled": true }
+}
